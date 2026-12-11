@@ -5,7 +5,7 @@
   "defensive": "XEON.DE",
   "max_positions": 5,
   "transaction_cost_bps": 10,
-  "period": "10y",
+  "period": "max",
   "tickers": [
     "VWCE.DE",
     "IWDA.AS",
