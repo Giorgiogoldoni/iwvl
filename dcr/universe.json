@@ -1,0 +1,31 @@
+{
+  "status": "pilot_not_complete",
+  "description": "Paniere iniziale di test; non rappresenta ancora tutti gli ETF UCITS negoziati in Europa.",
+  "benchmark": "ACWI",
+  "defensive": "XEON.DE",
+  "max_positions": 5,
+  "transaction_cost_bps": 10,
+  "period": "10y",
+  "tickers": [
+    "VWCE.DE",
+    "IWDA.AS",
+    "SWDA.MI",
+    "EIMI.MI",
+    "CSPX.L",
+    "SXR8.DE",
+    "IUIT.L",
+    "IUSN.DE",
+    "WSML.L",
+    "IWVL.MI",
+    "XDEM.DE",
+    "XMME.DE",
+    "AGGH.L",
+    "EUNA.DE",
+    "IBGL.L",
+    "SGLD.L",
+    "4GLD.DE",
+    "XEON.DE",
+    "IEMA.L",
+    "VUSA.AS"
+  ]
+}
