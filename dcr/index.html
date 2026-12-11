@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCR · Dynamic Contrarian Rotation</title>
+<style>
+:root{--bg:#fff;--panel:#f7f8fa;--line:#e1e5ea;--ink:#202832;--muted:#66717d;--blue:#1769aa;--green:#23844b;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:25px;margin:0;color:var(--blue)}.sub{color:var(--muted);font-size:13px}
+main{max-width:1120px;margin:auto;padding:20px 16px 48px}
+.notice{background:#fff8e6;border:1px solid #f0dfb5;border-radius:8px;padding:12px 14px;margin:12px 0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:15px}
+.card h2{font-size:15px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:12px}
+a{color:var(--blue)}.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#e8f1fb;color:var(--blue);font-size:12px}
+footer{color:var(--muted);font-size:12px;margin-top:28px}
+</style></head><body>
+<header><h1>DCR · Dynamic Contrarian Rotation</h1><div class="sub">Rotazione ETF: momentum, contrarian e gestione del regime</div></header>
+<main>
+<div class="notice"><b>Stato: prototipo in validazione.</b> Il paniere iniziale non è ancora un censimento completo degli ETF UCITS. Non usare questi risultati come segnali operativi.</div>
+<div class="cards">
+<div class="card"><h2>Momentum</h2><div class="muted">Ranking 12-1 mesi; selezione dei trend più forti.</div></div>
+<div class="card"><h2>Contrarian confermato</h2><div class="muted">ETF deboli a 12 mesi ma con recupero positivo a 3 mesi.</div></div>
+<div class="card"><h2>DCR dinamico</h2><div class="muted">75% momentum + 25% contrarian in regime attivo; XEON in regime difensivo.</div></div>
+<div class="card"><h2>Benchmark</h2><div class="muted">ACWI buy-and-hold, azionario globale.</div></div>
+</div>
+<h2>Risultati del backtest</h2><p class="muted" id="status">In attesa del primo aggiornamento manuale dei dati.</p>
+<div id="results"></div>
+<h2>Metodo e controlli</h2>
+<ul><li>Ribilanciamento mensile; decisioni a fine mese applicate dal mese successivo.</li><li>5 posizioni equiponderate; costo iniziale 10 bps sul turnover.</li><li>Prezzi rettificati; nessun dato futuro utilizzato per il mese corrente.</li><li>Da completare: universo ETF cessati, date di lancio, costi alternativi e test walk-forward/out-of-sample.</li></ul>
+<p><a href="README.md">Documentazione tecnica</a> · <a href="universe.json">Universo pilota</a> · <a href="results.json">Dati grezzi</a></p>
+<footer>Modulo indipendente: il motore e i dati IWVL esistenti non vengono modificati.</footer>
+</main>
+<script>
+fetch('results.json?'+Date.now()).then(r=>{if(!r.ok)throw Error('non ancora disponibile');return r.json()}).then(d=>{
+document.getElementById('status').textContent='Periodo '+d.data_start+' → '+d.data_end+' · Universo disponibile '+d.available_tickers.length+' ticker · regime attivo '+d.regime_active_months_pct+'%';
+let html='<table><thead><tr><th>Strategia</th><th>CAGR</th><th>Rendimento totale</th><th>Max drawdown</th><th>Volatilità</th><th>Sharpe</th></tr></thead><tbody>';
+for(const [k,v] of Object.entries(d.strategies)){const m=v.metrics||{};html+='<tr><td>'+k+'</td><td>'+(m.cagr_pct??'—')+'%</td><td>'+(m.rendimento_totale_pct??'—')+'%</td><td>'+(m.max_drawdown_pct??'—')+'%</td><td>'+(m.volatilita_annua_pct??'—')+'%</td><td>'+(m.sharpe_rf0??'—')+'</td></tr>'}
+html+='</tbody></table><p class="muted">Ticker mancanti: '+(d.missing_tickers||[]).join(', ')+'</p><p class="muted">'+(d.notes||[]).join(' · ')+'</p>';
+document.getElementById('results').innerHTML=html;
+}).catch(()=>{});
+</script></body></html>
