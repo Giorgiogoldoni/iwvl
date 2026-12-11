@@ -112,11 +112,11 @@ def main():
         turnover = w.diff().abs().sum(axis=1).fillna(w.abs().sum(axis=1))
         gross = (w * rets).sum(axis=1).fillna(0)
         net = gross - turnover * COST
-        out["strategies"][name] = {"metrics": metrics(net), "monthly_returns": [
+        out["strategies"][name] = {"metrics": metrics(net), "metrics_last_5y": metrics(net.tail(60)), "monthly_returns": [
             {"date": d.strftime("%Y-%m-%d"), "return_pct": round(float(v)*100,5)}
             for d,v in net.dropna().items()]}
     benchmark_ret = rets[CFG["benchmark"]].fillna(0)
-    out["strategies"]["ACWI_buy_hold"] = {"metrics": metrics(benchmark_ret), "monthly_returns": [
+    out["strategies"]["ACWI_buy_hold"] = {"metrics": metrics(benchmark_ret), "metrics_last_5y": metrics(benchmark_ret.tail(60)), "monthly_returns": [
         {"date": d.strftime("%Y-%m-%d"), "return_pct": round(float(v)*100,5)}
         for d,v in benchmark_ret.dropna().items()]}
     out["regime_active_months_pct"] = round(float(regime.mean()*100),1)
