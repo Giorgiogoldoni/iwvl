@@ -34,8 +34,8 @@ footer{color:var(--muted);font-size:12px;margin-top:28px}
 <script>
 fetch('results.json?'+Date.now()).then(r=>{if(!r.ok)throw Error('non ancora disponibile');return r.json()}).then(d=>{
 document.getElementById('status').textContent='Periodo '+d.data_start+' → '+d.data_end+' · Universo disponibile '+d.available_tickers.length+' ticker · regime attivo '+d.regime_active_months_pct+'%';
-let html='<table><thead><tr><th>Strategia</th><th>CAGR</th><th>Rendimento totale</th><th>Max drawdown</th><th>Volatilità</th><th>Sharpe</th></tr></thead><tbody>';
-for(const [k,v] of Object.entries(d.strategies)){const m=v.metrics||{};html+='<tr><td>'+k+'</td><td>'+(m.cagr_pct??'—')+'%</td><td>'+(m.rendimento_totale_pct??'—')+'%</td><td>'+(m.max_drawdown_pct??'—')+'%</td><td>'+(m.volatilita_annua_pct??'—')+'%</td><td>'+(m.sharpe_rf0??'—')+'</td></tr>'}
+let html='<table><thead><tr><th>Strategia</th><th>CAGR</th><th>Rendimento totale</th><th>Max drawdown</th><th>Volatilità</th><th>Sharpe</th><th>CAGR 5 anni</th><th>Max DD 5 anni</th></tr></thead><tbody>';
+for(const [k,v] of Object.entries(d.strategies)){const m=v.metrics||{};html+='<tr><td>'+k+'</td><td>'+(m.cagr_pct??'—')+'%</td><td>'+(m.rendimento_totale_pct??'—')+'%</td><td>'+(m.max_drawdown_pct??'—')+'%</td><td>'+(m.volatilita_annua_pct??'—')+'%</td><td>'+(m.sharpe_rf0??'—')+'</td><td>'+(v.metrics_last_5y?.cagr_pct??'—')+'%</td><td>'+(v.metrics_last_5y?.max_drawdown_pct??'—')+'%</td></tr>'}
 html+='</tbody></table><p class="muted">Ticker mancanti: '+(d.missing_tickers||[]).join(', ')+'</p><p class="muted">'+(d.notes||[]).join(' · ')+'</p>';
 document.getElementById('results').innerHTML=html;
 }).catch(()=>{});
