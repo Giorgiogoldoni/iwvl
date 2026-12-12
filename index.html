@@ -528,12 +528,12 @@ function renderChartSVG(cd, row){
       const mn = Math.min(...allP)*0.995, mx = Math.max(...allP)*1.005;
       const sy = vv => scY(vv, mn, mx, yTop, hh);
       for(let g=0; g<=4; g++){ const vv = mn+(mx-mn)/4*g; txt(PAD.l-4, sy(vv)+3, vv<10?vv.toFixed(3):vv.toFixed(2), '#57606a', 8, 'end'); }
-      // KAMA Cloud: banda delle 19 KAMA, colorata secondo il regime corrente.
-      const cloudPtsTop = cloudTop.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean);
-      const cloudPtsBottom = cloudBottom.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean).reverse();
-      if(cloudPtsTop.length>1 && cloudPtsBottom.length>1){
-        const pts = cloudPtsTop.concat(cloudPtsBottom).map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-        el('polygon',{points:pts,fill:cloudBull[N-1]?'#2f9e44':'#e03131',opacity:0.11,stroke:'none'});
+      // KAMA Cloud: riempimento per singola barra, così il colore segue il regime storico.
+      for(let i=1;i<N;i++){
+        if(cloudTop[i-1]==null || cloudTop[i]==null || cloudBottom[i-1]==null || cloudBottom[i]==null) continue;
+        const pts=[[xPos(i-1),sy(cloudTop[i-1])],[xPos(i),sy(cloudTop[i])],[xPos(i),sy(cloudBottom[i])],[xPos(i-1),sy(cloudBottom[i-1])]]
+          .map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+        el('polygon',{points:pts,fill:cloudBull[i]?'#2f9e44':'#e03131',opacity:0.11,stroke:'none'});
       }
       const bw = Math.max(1, PW/N*0.6);
       for(let i=0;i<N;i++){
