@@ -761,7 +761,10 @@ document.getElementById('btnExcel').addEventListener('click', () => {
   for(let i = 0; i < n; i++) {
     serie.push({
       Data: CHART.date[i], Open: CHART.open[i], High: CHART.high[i], Low: CHART.low[i], Close: CHART.close[i],
-      Volume: CHART.volume[i], 'KAMA fast': CHART.kama_fast[i], 'KAMA slow': CHART.kama_slow[i],
+      Volume: CHART.volume[i], 'KAMA 5': (CHART.kama5||[])[i], 'KAMA fast': CHART.kama_fast[i], 'KAMA slow': CHART.kama_slow[i],
+      'KAMA Cloud top': (CHART.kama_cloud_top||[])[i], 'KAMA Cloud bottom': (CHART.kama_cloud_bottom||[])[i],
+      'KAMA Cloud fast': (CHART.kama_cloud_fast||[])[i], 'KAMA Cloud slow': (CHART.kama_cloud_slow||[])[i],
+      'KAMA Cloud bullish': (CHART.kama_cloud_bullish||[])[i],
       SAR: CHART.sar[i], AO: CHART.ao[i], RSI14: CHART.rsi14[i], RSI5: CHART.rsi5[i], Baff: CHART.baff[i],
       Segnale: CHART.signals[i], 'Chandelier stop': (CHART.chandelier_stop||[])[i],
       'BB sup': (CHART.bb_upper||[])[i], 'BB inf': (CHART.bb_lower||[])[i]
