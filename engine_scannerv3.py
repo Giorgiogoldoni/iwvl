@@ -180,6 +180,27 @@ def kama(close: pd.Series, n: int, fast_sc: int, slow_sc: int) -> pd.Series:
     return pd.Series(out, index=close.index)
 
 
+def kama_cloud_series(close: pd.Series, high: pd.Series, low: pd.Series) -> dict:
+    """KAMA Cloud: 19 KAMA (5..90 step 5 + 100) on HLC3; derived cloud lines."""
+    source = (high + low + 2 * close) / 4
+    periods = list(range(5, 91, 5)) + [100]
+    lines = [kama(source, period, 2, 30) for period in periods]
+    k100 = kama(close, 100, 2, 30)
+    cloud_top = pd.concat(lines, axis=1).max(axis=1, skipna=False)
+    cloud_bottom = pd.concat(lines, axis=1).min(axis=1, skipna=False)
+    distances = [(a - b) / b.replace(0, np.nan) for a, b in zip(lines[:-1], lines[1:])]
+    distance = pd.concat(distances, axis=1).mean(axis=1, skipna=False)
+    line_fast = k100 * (1 + 10 * distance)
+    line_slow = pd.Series(np.nan, index=close.index, dtype=float)
+    first = line_fast.first_valid_index()
+    if first is not None:
+        pos = close.index.get_loc(first)
+        line_slow.iloc[pos:] = kama(line_fast.iloc[pos:], 10, 2, 30)
+    bullish = (distance > 0) & (line_fast > line_slow)
+    return {"top": cloud_top, "bottom": cloud_bottom, "fast": line_fast,
+            "slow": line_slow, "bullish": bullish.fillna(False), "distance": distance}
+
+
 def awesome_oscillator(close: pd.Series, fast=AO_FAST, slow=AO_SLOW) -> pd.Series:
     return close.ewm(span=fast, adjust=False).mean() - close.ewm(span=slow, adjust=False).mean()
 
@@ -605,6 +626,8 @@ def compute_indicators(df: pd.DataFrame) -> dict | None:
 
     er = efficiency_ratio(close, ER_N)
     kama_fast = kama(close, KAMA_FAST_N, KAMA_FAST_SC, KAMA_SLOW_N * 1)
+    kama5 = kama(close, 5, 2, 30)
+    kama_cloud = kama_cloud_series(close, high, low)
     kama_slow = kama(close, KAMA_SLOW_N, KAMA_FAST_SC, 30)
     ao = awesome_oscillator(close)
     rvi_v = rvi(open_, high, low, close)
@@ -1085,6 +1108,9 @@ def compute_indicators(df: pd.DataFrame) -> dict | None:
     return {
         "prezzo": round(price, 4),
         "kama_fast": round(kf, 4),
+        "kama5": round(float(kama5.iloc[-1]), 4) if pd.notna(kama5.iloc[-1]) else None,
+        "kama_cloud_bullish": bool(kama_cloud["bullish"].iloc[-1]),
+        "kama5_cloud_motor": ("BUY" if close.iloc[-1] > kama5.iloc[-1] and bool(kama_cloud["bullish"].iloc[-1]) else "SELL" if close.iloc[-1] < kama5.iloc[-1] and not bool(kama_cloud["bullish"].iloc[-1]) else "HOLD"),
         "kama_slow": round(ks, 4),
         "kama_gap_pct": round(gap_pct, 2),
         "er": round(er_v, 3),
@@ -1154,7 +1180,13 @@ def compute_indicators(df: pd.DataFrame) -> dict | None:
         "low": [round(float(v), 4) for v in low],
         "close": [round(float(v), 4) for v in close],
         "volume": [int(v) for v in vol.fillna(0)],
-        "kama_fast": [None if math.isnan(v) else round(float(v), 4) for v in kama_fast],
+        "kama_fast": [None if pd.isna(v) else round(float(v), 4) for v in kama_fast],
+        "kama5": [None if pd.isna(v) else round(float(v), 4) for v in kama5],
+        "kama_cloud_top": [None if pd.isna(v) else round(float(v), 4) for v in kama_cloud["top"]],
+        "kama_cloud_bottom": [None if pd.isna(v) else round(float(v), 4) for v in kama_cloud["bottom"]],
+        "kama_cloud_fast": [None if pd.isna(v) else round(float(v), 4) for v in kama_cloud["fast"]],
+        "kama_cloud_slow": [None if pd.isna(v) else round(float(v), 4) for v in kama_cloud["slow"]],
+        "kama_cloud_bullish": [bool(v) for v in kama_cloud["bullish"]],
         "kama_slow": [None if math.isnan(v) else round(float(v), 4) for v in kama_slow],
         "sar": [round(float(v), 4) for v in sar],
         "sar_trend": [int(v) for v in sar_trend],
