@@ -189,6 +189,15 @@ def main():
     for source in ["BIGCHATGPT","SNIPERCHATGPT"]:
         selected = [e for e in events if source in e["sources"]]
         by_source[source] = summarize(selected)
+
+    # Retrocompatibilità dashboard: dettaglio mensile 1-36.
+    buckets = []
+    for month in range(1,37):
+        subset = [e for e in events if month-1 < e["decay_months"] <= month]
+        completed = [e["half_recovery_months"] for e in subset if e["half_recovery_months"] is not None]
+        buckets.append({"months":month,"events":len(subset),
+            "avg_drawdown_pct":round(sum(e["drawdown_pct"] for e in subset)/len(subset),2) if subset else None,
+            "avg_half_recovery_months":round(sum(completed)/len(completed),2) if completed else None})
     out = {
       "generated_utc":datetime.now(timezone.utc).isoformat(),"status":"research_preliminary",
       "method":{"definition":"Episodio dal massimo storico al successivo recupero del massimo; minimo identificato ex-post.",
@@ -208,8 +217,8 @@ def main():
         "missing_tickers":len(universe)-len(prices),
         "missing_sample":[x["ticker"] for x in universe if x["ticker"] not in prices][:250]},
       "coverage_pct":round(100*len(prices)/max(1,len(universe)),2),
-      "events_total":len(events),"events_recovered_50":len(recovery),
-      "events_open_or_not_recovered":len(events)-len(recovery),
+      "events_total":len(events),"events_recovered_50":sensitivity["5"]["recovered_50"],
+      "events_open_or_not_recovered":sensitivity["5"]["not_recovered_50"],
       "decay_months":stats([e["decay_months"] for e in events]),"half_recovery_months":stats([e["half_recovery_months"] for e in events if e["half_recovery_months"] is not None]),
       "sensitivity":sensitivity,"categories":categories,"decay_bands":decay_bands,
       "by_source":by_source,"duration_buckets_1_to_36_months":buckets,
