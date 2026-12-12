@@ -53,7 +53,7 @@ def metrics(name, dates, opens, closes, highs, lows, cloud, mode):
             buy = buy and cloud_bull
         if mode == "entry_filter_cloud_exit" and entry is not None and not cloud_bull:
             pending = "SELL"
-            # La posizione logica viene chiusa al fill successivo.
+            pos = -1  # cloud exit: resetta lo stato per consentire il prossimo breakout BUY.
         elif sell:
             pos = -1
             if entry is not None:
