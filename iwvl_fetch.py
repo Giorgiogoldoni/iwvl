@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
 iwvl_fetch.py
-Scarica lo storico di IWVL.MI, applica il motore scannerv3 (engine_scannerv3.py, copia
-IDENTICA di fetch_azionario.py del repo azionario) e scrive:
+Scarica lo storico di IWVL.MI, applica il motore dedicato IWVL in engine_scannerv3.py
+(derivato da scannerv3 e arricchito con KAMA5 e KAMA Cloud) e scrive:
   - iwvl.json                     riepilogo (stesso schema di azionario.json, un solo titolo)
   - data/charts/IWVL_MI.json      serie storiche + indicatori per il grafico
   - regole/IWVL_MI_Regole.html    scheda regole operative (stampabile in PDF)
 
-Il motore NON va modificato qui: per aggiornare la logica dei segnali si ricopia
-fetch_azionario.py sopra engine_scannerv3.py.
+Il motore è specifico di questo repository: non sovrascriverlo con fetch_azionario.py,
+per non perdere le estensioni KAMA5 e KAMA Cloud.
 """
 
 import json
