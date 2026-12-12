@@ -1,6 +1,13 @@
 name: Update IWVL Dashboard Data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'engine_scannerv3.py'
+      - 'iwvl_fetch.py'
+      - 'requirements.txt'
+      - '.github/workflows/update-iwvl.yml'
   schedule:
     - cron: '37 5 * * 1-5'    # 05:37 UTC (06:37/07:37 Roma) - dati con chiusura precedente
     - cron: '50 16 * * 1-5'   # 16:50 UTC (17:50/18:50 Roma) - dopo chiusura Borsa Italiana
