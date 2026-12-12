@@ -29,16 +29,19 @@ def load_universe():
         t = x["ticker_yf"]
         merged[t] = {"ticker": t, "name": x.get("name", ""), "sources": ["BIGCHATGPT"],
                      "groups": [x.get("asset_class") or "non_classificato"],
-                     "leveraged": bool(x.get("is_leveraged")), "isin": x.get("isin")}
+                     "asset_class": x.get("asset_class") or "non_classificato",
+                     "leveraged": bool(x.get("is_leveraged")), "commodity": False, "short": False, "isin": x.get("isin")}
     for x in sniper:
         t = x.get("yahoo")
         if not t: continue
         row = merged.setdefault(t, {"ticker": t, "name": x.get("name", ""), "sources": [],
-                                     "groups": [], "leveraged": False, "isin": None})
+                                     "groups": [], "asset_class": "non_classificato", "leveraged": False, "commodity": False, "short": False, "isin": None})
         if "SNIPERCHATGPT" not in row["sources"]: row["sources"].append("SNIPERCHATGPT")
         group = x.get("classification") or "SNIPER"
         if group not in row["groups"]: row["groups"].append(group)
         row["leveraged"] = row["leveraged"] or bool(x.get("leveraged"))
+        row["commodity"] = row["commodity"] or bool(x.get("commodity"))
+        row["short"] = row["short"] or bool(x.get("short"))
         if not row["name"]: row["name"] = x.get("name", "")
     return sorted(merged.values(), key=lambda x: x["ticker"]), {
         "core_instruments": len(core), "big_selected": len(big_rows),
@@ -68,6 +71,24 @@ def download_prices(tickers):
         time.sleep(1)
     return frames
 
+def classify_category(meta):
+    name = (meta.get("name", "") + " " + " ".join(meta.get("groups", []))).upper()
+    if meta.get("commodity") or any(k in name for k in ["GOLD", "SILVER", "COPPER", "OIL", "BRENT", "WTI", "NATURAL GAS", "WHEAT", "CORN", "COFFEE", "PALLADIUM", "PLATINUM", "COMMODIT"]):
+        return "materie_prime"
+    if meta.get("leveraged") or meta.get("short") or any(k in name for k in ["LEVA_LONG", "LEVA_SHORT", "3X", "2X", "5X", "DAILY SHORT", "DAILY LEV"]):
+        return "leva_e_short"
+    if meta.get("asset_class") == "bond" or any(k in name for k in ["BOND", "TREASURY", "GOVERNMENT", "CORPORATE", "GILT", "BTP"]):
+        return "obbligazionari"
+    geo = ["USA", "UNITED STATES", "EUROPE", "EURO STOXX", "GERMANY", "FRANCE", "ITALY", "JAPAN", "CHINA", "INDIA", "BRAZIL", "MEXICO", "KOREA", "TAIWAN", "AUSTRALIA", "CANADA", "UK ", "UNITED KINGDOM", "EMERGING", "FRONTIER", "ASIA", "PACIFIC", "WORLD", "GLOBAL", "COUNTRY", "FTSE MIB", "DAX", "NIKKEI", "NASDAQ", "S&P 500", "MSCI ACWI"]
+    if any(k in name for k in geo):
+        return "geografici_globali"
+    thematic = ["TECH", "TECHNOLOGY", "AI", "ARTIFICIAL INTELLIGENCE", "SEMICONDUCT", "ROBOT", "CYBER", "CLOUD", "CLEAN ENERGY", "ENERGY TRANSITION", "BATTERY", "ELECTRIC VEHICLE", "EV ", "DEFENCE", "DEFENSE", "AEROSPACE", "BIOTECH", "HEALTH", "PHARMA", "FINTECH", "BANK", "FINANCIAL", "WATER", "INFRASTRUCTURE", "REAL ESTATE", "PROPERTY", "CONSUMER", "LUXURY", "ESG", "SRI", "CLIMATE", "GAMING", "VIDEO GAME", "RARE EARTH", "URANIUM", "NUCLEAR"]
+    if any(k in name for k in thematic):
+        return "tematici_settoriali"
+    if meta.get("asset_class") == "equity":
+        return "azionari_altri"
+    return "altri"
+
 def make_event(ticker, meta, close, peak, peak_date, trough, trough_date, recovery_date):
     depth = (peak-trough)/peak if peak > 0 else 0
     if depth <= 0: return None
@@ -79,7 +100,7 @@ def make_event(ticker, meta, close, peak, peak_date, trough, trough_date, recove
     recovery_days = max(0, (half_date-trough_date).days) if half_date is not None else None
     return {
         "ticker": ticker, "name": meta.get("name",""), "sources": meta.get("sources",[]),
-        "groups": meta.get("groups",[]), "leveraged": meta.get("leveraged",False),
+        "groups": meta.get("groups",[]), "category": classify_category(meta), "leveraged": meta.get("leveraged",False),
         "peak_date": peak_date.strftime("%Y-%m-%d"), "trough_date": trough_date.strftime("%Y-%m-%d"),
         "recovery_ath_date": recovery_date.strftime("%Y-%m-%d") if recovery_date is not None else None,
         "peak_price": round(peak,6), "trough_price": round(trough,6),
@@ -126,33 +147,61 @@ def main():
     events = []
     for ticker, close in prices.items(): events.extend(analyze_series(ticker, meta[ticker], close))
     events.sort(key=lambda x:(x["drawdown_pct"],x["peak_date"]), reverse=True)
-    decay = [e["decay_months"] for e in events]
-    recovery = [e["half_recovery_months"] for e in events if e["half_recovery_months"] is not None]
-    buckets = []
-    for month in range(1,37):
-        subset = [e for e in events if month-1 < e["decay_months"] <= month]
+    def summarize(selected):
+        dec = [e["decay_months"] for e in selected]
+        rec = [e["half_recovery_months"] for e in selected if e["half_recovery_months"] is not None]
+        depths = [e["drawdown_pct"] for e in selected]
+        return {
+            "events": len(selected), "recovered_50": len(rec),
+            "not_recovered_50": len(selected)-len(rec),
+            "avg_drawdown_pct": round(sum(depths)/len(depths),2) if depths else None,
+            "decay_months": stats(dec), "half_recovery_months": stats(rec)
+        }
+
+    sensitivity = {}
+    for threshold in [5, 10, 15]:
+        selected = [e for e in events if e["drawdown_pct"] >= threshold]
+        sensitivity[str(threshold)] = summarize(selected)
+
+    categories = {}
+    for category in sorted({e["category"] for e in events}):
+        cat_events = [e for e in events if e["category"] == category]
+        categories[category] = {
+            "all_5pct": summarize(cat_events),
+            "thresholds": {str(t): summarize([e for e in cat_events if e["drawdown_pct"] >= t])
+                           for t in [5,10,15]}
+        }
+
+    decay_bands = []
+    lower = 0
+    for upper in [1,2,3,6,12,18,24,36]:
+        subset = [e for e in events if lower < e["decay_months"] <= upper]
         completed = [e["half_recovery_months"] for e in subset if e["half_recovery_months"] is not None]
-        buckets.append({"months":month,"events":len(subset),
-            "avg_drawdown_pct":round(sum(e["drawdown_pct"] for e in subset)/len(subset),2) if subset else None,
-            "avg_half_recovery_months":round(sum(completed)/len(completed),2) if completed else None})
+        decay_bands.append({
+            "from_month_exclusive": lower, "to_month_inclusive": upper,
+            "events": len(subset), "drawdown_pct": stats([e["drawdown_pct"] for e in subset]),
+            "decay_months": stats([e["decay_months"] for e in subset]),
+            "half_recovery_months": stats(completed)
+        })
+        lower = upper
+
     by_source = {}
     for source in ["BIGCHATGPT","SNIPERCHATGPT"]:
         selected = [e for e in events if source in e["sources"]]
-        by_source[source] = {"events":len(selected),
-            "decay_months":stats([e["decay_months"] for e in selected]),
-            "half_recovery_months":stats([e["half_recovery_months"] for e in selected])}
+        by_source[source] = summarize(selected)
     out = {
       "generated_utc":datetime.now(timezone.utc).isoformat(),"status":"research_preliminary",
       "method":{"definition":"Episodio dal massimo storico al successivo recupero del massimo; minimo identificato ex-post.",
         "half_recovery":"Minimo + 50% della perdita assoluta rispetto al massimo. Esempio 100 -> 40: soglia 70.",
-        "min_drawdown_pct":MIN_DRAWDOWN*100,
+        "min_drawdown_pct":MIN_DRAWDOWN*100, "sensitivity_thresholds_pct":[5,10,15],
         "decay_duration":"Giorni tra data del massimo e data del minimo.",
         "recovery_duration":"Giorni tra minimo e primo close pari o superiore alla soglia del recupero 50%.",
         "open_episode":"Gli episodi ancora aperti sono inclusi; recupero non completato se la soglia non è stata raggiunta.",
         "window":"max","price_basis":"Yahoo Finance auto_adjust=True; prezzi rettificati per split e distribuzioni.",
         "limitations":["L'universo BIG replica la selezione del builder: listing .MI e iShares .DE non duplicati su .MI.",
           "SNIPER include leva, short e materie prime; risultati separati per fonte.",
-          "La soglia minima del 5% esclude oscillazioni minori; sensibilità 10% e 15% da aggiungere.",
+          "Sono calcolate sensibilità parallele con soglie minime 5%, 10% e 15%.",
+          "La categoria è assegnata con euristiche su asset class, classificazione e nome; va verificata sui casi ambigui.",
           "Yahoo può non fornire tutta la storia o ticker cessati: possibile survivorship bias.",
           "Le date del minimo sono ex-post, non segnali disponibili in tempo reale."]},
       "universe":{**universe_meta,"combined_tickers":len(universe),"downloaded_tickers":len(prices),
@@ -161,11 +210,12 @@ def main():
       "coverage_pct":round(100*len(prices)/max(1,len(universe)),2),
       "events_total":len(events),"events_recovered_50":len(recovery),
       "events_open_or_not_recovered":len(events)-len(recovery),
-      "decay_months":stats(decay),"half_recovery_months":stats(recovery),
+      "decay_months":stats([e["decay_months"] for e in events]),"half_recovery_months":stats([e["half_recovery_months"] for e in events if e["half_recovery_months"] is not None]),
+      "sensitivity":sensitivity,"categories":categories,"decay_bands":decay_bands,
       "by_source":by_source,"duration_buckets_1_to_36_months":buckets,
       "largest_drawdowns":events[:100],"events":events}
     (ROOT/"recovery_results.json").write_text(json.dumps(out,ensure_ascii=False,indent=2))
-    fields=["ticker","name","sources","groups","leveraged","peak_date","trough_date","recovery_ath_date",
+    fields=["ticker","name","sources","groups","category","leveraged","peak_date","trough_date","recovery_ath_date",
       "drawdown_pct","decay_days","decay_months","half_recovery_date","half_recovery_days",
       "half_recovery_months","status"]
     with (ROOT/"recovery_events.csv").open("w",newline="",encoding="utf-8") as f:
@@ -175,6 +225,6 @@ def main():
             writer.writerow(row)
     print(json.dumps({"universe":out["universe"],"coverage_pct":out["coverage_pct"],
       "events_total":out["events_total"],"decay_months":out["decay_months"],
-      "half_recovery_months":out["half_recovery_months"],"by_source":by_source},ensure_ascii=False,indent=2),flush=True)
+      "half_recovery_months":out["half_recovery_months"],"sensitivity":sensitivity},ensure_ascii=False,indent=2),flush=True)
 
 if __name__ == "__main__": main()
