@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCR · Decadimento e recupero 50%</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#202832;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(16px,calc((100% - 1120px)/2));border-bottom:1px solid #e1e5ea}h1{font-size:24px;margin:0;color:#1769aa}.sub,.muted{color:#66717d;font-size:13px}
+main{max-width:1120px;margin:auto;padding:20px 16px 48px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.card{border:1px solid #e1e5ea;border-radius:8px;padding:13px;background:#f8fafc}.label{font-size:12px;color:#66717d}.value{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}th,td{text-align:right;padding:7px;border-bottom:1px solid #e8ebef}th:first-child,td:first-child{text-align:left}
+th{color:#66717d;font-weight:600}.notice{padding:12px;border:1px solid #e1e5ea;border-radius:7px;margin:14px 0;background:#fafafa}
+a{color:#1769aa}.bar{height:9px;background:#e8edf2;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:#36845c}
+@media(max-width:600px){main{padding:14px 10px}.value{font-size:19px}table{font-size:12px}}
+</style></head><body>
+<header><h1>DCR · Decadimento e recupero del 50%</h1><div class="sub">Studio statistico indipendente dalla rotazione Momentum/Contrarian.</div></header>
+<main>
+<div class="notice"><b>Definizione condivisa:</b> se il prezzo scende da 100 a 40, il recupero del 50% della perdita si verifica a 70. Il recupero viene misurato dal minimo fino al primo prezzo di chiusura che raggiunge la soglia.</div>
+<div class="cards" id="cards"><div class="card">Caricamento risultati…</div></div>
+<h2>Universo e copertura</h2><p id="coverage" class="muted">—</p><div class="bar"><i id="coveragebar" style="width:0%"></i></div>
+<h2>Decadimento per durata: da 1 a 36 mesi</h2><div id="buckets"></div>
+<h2>Confronto tra universi</h2><div id="sources"></div>
+<h2>Eventi più profondi</h2><div id="events"></div>
+<h2>Metodo e cautele</h2><ul id="method"></ul>
+<p><a href="recovery_results.json">Risultati JSON</a> · <a href="recovery_events.csv">Eventi CSV completi</a> · <a href="index.html">DCR rotazione (modulo separato)</a></p>
+<p class="muted" id="updated"></p></main>
+<script>
+const fmt=x=>x==null?'—':Number(x).toLocaleString('it-IT',{maximumFractionDigits:2});
+const stats=s=>'n '+fmt(s.n)+' · min '+fmt(s.min)+' · media '+fmt(s.media)+' · mediana '+fmt(s.mediana)+' · max '+fmt(s.max)+' mesi';
+fetch('recovery_results.json?'+Date.now()).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{
+const cards=[['ETF/ETP censiti',d.universe.combined_tickers],['Prezzi scaricati',d.universe.downloaded_tickers],['Copertura',d.coverage_pct+'%'],['Episodi ≥ 5%',d.events_total],['Recuperi 50% completati',d.events_recovered_50],['Recuperi non completati',d.events_open_or_not_recovered]];
+document.getElementById('cards').innerHTML=cards.map(x=>'<div class="card"><div class="label">'+x[0]+'</div><div class="value">'+fmt(x[1])+'</div></div>').join('');
+document.getElementById('coverage').textContent='BIGCHATGPT selezionati: '+d.universe.big_selected+' · SNIPERCHATGPT: '+d.universe.sniper_instruments+' · unici: '+d.universe.combined_tickers+' · disponibili: '+d.universe.downloaded_tickers+' · mancanti: '+d.universe.missing_tickers;
+document.getElementById('coveragebar').style.width=d.coverage_pct+'%';
+document.getElementById('buckets').innerHTML='<table><thead><tr><th>Mesi di decadimento</th><th>Episodi</th><th>Drawdown medio</th><th>Recupero 50% medio</th></tr></thead><tbody>'+d.duration_buckets_1_to_36_months.map(x=>'<tr><td>'+x.months+'</td><td>'+x.events+'</td><td>'+(x.avg_drawdown_pct==null?'—':fmt(x.avg_drawdown_pct)+'%')+'</td><td>'+(x.avg_half_recovery_months==null?'—':fmt(x.avg_half_recovery_months))+'</td></tr>').join('')+'</tbody></table>';
+document.getElementById('sources').innerHTML='<table><thead><tr><th>Universo</th><th>Episodi</th><th>Decadimento</th><th>Recupero 50%</th></tr></thead><tbody>'+Object.entries(d.by_source).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v.events+'</td><td>'+stats(v.decay_months)+'</td><td>'+stats(v.half_recovery_months)+'</td></tr>').join('')+'</tbody></table><p class="muted">Totale · Decadimento: '+stats(d.decay_months)+' · Recupero: '+stats(d.half_recovery_months)+'</p>';
+document.getElementById('events').innerHTML='<table><thead><tr><th>Ticker</th><th>Fonte</th><th>Perdita</th><th>Picco</th><th>Minimo</th><th>Decadimento (mesi)</th><th>Recupero 50% (mesi)</th><th>Stato</th></tr></thead><tbody>'+d.largest_drawdowns.slice(0,30).map(e=>'<tr><td>'+e.ticker+'</td><td>'+e.sources.join(', ')+'</td><td>'+fmt(e.drawdown_pct)+'%</td><td>'+e.peak_date+'</td><td>'+e.trough_date+'</td><td>'+fmt(e.decay_months)+'</td><td>'+fmt(e.half_recovery_months)+'</td><td>'+e.status+'</td></tr>').join('')+'</tbody></table>';
+document.getElementById('method').innerHTML=['Prezzi rettificati Yahoo Finance, periodo massimo disponibile.', 'Episodio dal massimo storico al successivo recupero del massimo; minimo identificato ex-post.', 'Soglia minima drawdown: '+d.method.min_drawdown_pct+'%.','Decadimento = tempo massimo-minimo; recupero = tempo minimo-soglia metà perdita.'].concat(d.method.limitations).map(x=>'<li>'+x+'</li>').join('');
+document.getElementById('updated').textContent='Aggiornato UTC: '+d.generated_utc+' · Stato: '+d.status;
+}).catch(()=>document.getElementById('cards').innerHTML='<div class="card">Risultati non ancora pubblicati. Avvia il workflow DCR - Decadimento e recupero 50% in GitHub Actions.</div>');
+</script></body></html>
