@@ -399,7 +399,7 @@ function renderKamaCloudComparison(etp){
  const splitDate=D[trainEnd];
  const allRows=grid.map((g,i)=>'<tr><td>'+(i+1)+'</td><td>'+(g.threshold*100).toFixed(0)+'%</td><td>'+g.days+'</td><td>'+fmt(g.ret)+'</td><td>'+fmt(g.dd)+'</td><td>'+g.score.toFixed(2)+'</td></tr>').join('');
  const periods=[6,12,36],metrics=periods.map(m=>{let cut=new Date(D[N-1]);cut.setMonth(cut.getMonth()-m);let st=D.findIndex(v=>new Date(v)>=cut);st=Math.max(100,st);const hy=run(st,N-1,best.threshold,best.days),bh=C[N-1]/C[st]-1;return {m,hy:hy.ret,bh:bh*100,dd:hy.dd,ex:hy.exposure,ops:hy.exits};});
- document.getElementById('kamaCloudTable').innerHTML='<b>Ottimizzazione solo sul 70% iniziale (training)</b><div style="font-size:12px;color:var(--text2);margin:4px 0 8px">Obiettivo: rendimento + 0,75 × drawdown (drawdown negativo). Parametri scelti automaticamente, poi congelati sul 30% finale.</div><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><th>#</th><th>Squeeze</th><th>Gg contr.</th><th>Rend.</th><th>DD</th><th>Score</th></tr>'+allRows+'</table><div style="margin:12px 0;padding:10px;border:1px solid var(--border);border-radius:8px"><b>Verifica fuori campione — parametri congelati</b><div>Training fino al '+splitDate+' · test dal giorno successivo</div><div>Scelta: percentile '+(best.threshold*100).toFixed(0)+'%, contrazione '+best.days+' sedute</div><div>Hybrid OOS: <b>'+fmt(oos.ret)+'</b> · Buy &amp; Hold OOS: <b>'+fmt(bhOos*100)+'</b> · DD Hybrid: '+fmt(oos.dd)+' · esposizione '+oos.exposure.toFixed(1)+'% · uscite '+oos.exits+'</div></div><b>Hybrid su finestre mobili</b><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><th>Periodo</th><th>Hybrid</th><th>B&amp;H</th><th>Delta</th><th>DD</th><th>Investito</th><th>Uscite</th></tr>'+metrics.map(x=>'<tr><td>'+x.m+'m</td><td>'+fmt(x.hy)+'</td><td>'+fmt(x.bh)+'</td><td>'+fmt(x.hy-x.bh)+'</td><td>'+fmt(x.dd)+'</td><td>'+x.ex.toFixed(1)+'%</td><td>'+x.ops+'</td></tr>').join('')+'</table><div style="font-size:11px;color:var(--text2);margin-top:8px">Nuvola = 19 KAMA, ampiezza spread/ATR14, percentile mobile 100 sedute. Ingresso: breakout Kamal5 + cloud bullish. Uscita: SELL Kamal5, cloud bearish oppure contrazione ampiezza per N sedute + indebolimento distanza KAMA + percentile sotto soglia. Segnali alla chiusura, rendimento dalla seduta successiva. No costi/slippage. Risultati preliminari, non validazione definitiva.</div>';
+ document.getElementById('kamaCloudTable').innerHTML='<b>Ottimizzazione solo sul 70% iniziale (training)</b><div style="font-size:12px;color:var(--text2);margin:4px 0 8px">Obiettivo: rendimento + 0,75 × drawdown (drawdown negativo). Parametri scelti automaticamente, poi congelati sul 30% finale.</div><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><th>#</th><th>Squeeze</th><th>Gg contr.</th><th>Rend.</th><th>DD</th><th>Score</th></tr>'+allRows+'</table><div style="margin:12px 0;padding:10px;border:1px solid var(--border);border-radius:8px"><b>Verifica fuori campione — parametri congelati</b><div>Training fino al '+splitDate+' · test dal giorno successivo</div><div>Scelta: percentile '+(best.threshold*100).toFixed(0)+'%, contrazione '+best.days+' sedute</div><div>Hybrid OOS: <b>'+fmt(oos.ret)+'</b> · Buy &amp; Hold OOS: <b>'+fmt(bhOos*100)+'</b> · DD Hybrid: '+fmt(oos.dd)+' · esposizione '+oos.exposure.toFixed(1)+'% · uscite '+oos.exits+'</div></div><b>Hybrid su finestre mobili</b><table style="width:100%;border-collapse:collapse;font-size:12px"><tr><th>Periodo</th><th>Hybrid</th><th>B&amp;H</th><th>Delta</th><th>DD</th><th>Investito</th><th>Uscite</th></tr>'+metrics.map(x=>'<tr><td>'+x.m+'m</td><td>'+fmt(x.hy)+'</td><td>'+fmt(x.bh)+'</td><td>'+fmt(x.hy-x.bh)+'</td><td>'+fmt(x.dd)+'</td><td>'+x.ex.toFixed(1)+'%</td><td>'+x.ops+'</td></tr>').join('')+'</table><div style="font-size:11px;color:var(--text2);margin-top:8px">Nuvola = 19 KAMA, ampiezza spread/ATR14, percentile mobile 100 sedute. Ingresso: breakout KAMA 5 + cloud bullish. Uscita: SELL Kamal5, cloud bearish oppure contrazione ampiezza per N sedute + indebolimento distanza KAMA + percentile sotto soglia. Segnali alla chiusura, rendimento dalla seduta successiva. No costi/slippage. Risultati preliminari, non validazione definitiva.</div>';
  const el=document.getElementById('kamaCloudEquity');if(el){const curve=oos.curve,W=el.clientWidth||600,HH=220,p=28,all=curve.map(z=>z.v).concat(curve.map((z,i)=>100*C[z.i]/C[oosStart])),mn=Math.min(...all),mx=Math.max(...all),rg=mx-mn||1,x=i=>p+i/Math.max(1,curve.length-1)*(W-2*p),y=v=>HH-p-(v-mn)/rg*(HH-2*p),path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join(' '),hold=curve.map(z=>100*C[z.i]/C[oosStart]);el.innerHTML='<svg viewBox="0 0 '+W+' '+HH+'" width="100%" height="'+HH+'"><line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(100)+'" y2="'+y(100)+'" stroke="var(--border)" stroke-dasharray="4 4"/><path d="'+path(hold)+'" fill="none" stroke="#64748b" stroke-width="2"/><path d="'+path(curve.map(z=>z.v))+'" fill="none" stroke="#16a34a" stroke-width="2.5"/><text x="'+p+'" y="14" font-size="11" fill="var(--text2)">OOS Base 100 · Hybrid '+fmt(oos.ret)+' · B&amp;H '+fmt(bhOos*100)+'</text><text x="'+p+'" y="'+(HH-5)+'" font-size="10" fill="var(--text2)">'+D[oosStart]+'</text><text x="'+(W-p)+'" y="'+(HH-5)+'" text-anchor="end" font-size="10" fill="var(--text2)">'+D[N-1]+'</text></svg><div style="font-size:11px;color:var(--text2)">● Hybrid (verde) · ● Buy &amp; Hold (grigio) · campione fuori dall\'ottimizzazione</div>';}
 }
 
@@ -426,11 +426,17 @@ function buildChartHTML(row, chart){
 
 
     <div class="chart-panel">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0 10px;padding:9px 11px;background:var(--bg2);border:1px solid var(--border);border-radius:5px">
+        <b style="font-family:var(--font-cond);font-size:11px;letter-spacing:1px">OVERLAY GRAFICO</b>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input id="toggleKama5" type="checkbox" checked> <span style="color:#7048e8;font-weight:700">KAMA 5</span></label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer"><input id="toggleKamaCloud" type="checkbox" checked> <span style="color:#2f9e44;font-weight:700">KAMA Cloud</span></label>
+        <span style="font-size:10px;color:var(--text3)">Attiva/disattiva le due linee e la nuvola sul grafico prezzo.</span>
+      </div>
       <div id="chartSvgWrap"></div>
       <div id="chartLegend" style="display:flex;gap:12px;flex-wrap:wrap;font-size:10px;color:var(--text2);font-family:var(--font-cond);margin-top:6px;padding:0 4px"></div>
     </div>
 
-    <div class="section-title">KAMA Cloud + Kamal5 · Strategia ibrida</div>
+    <div class="section-title">KAMA Cloud + KAMA 5 · Strategia ibrida</div>
     <div class="chart-panel" style="padding:12px">
       <div id="kamaCloudTable" style="font-size:12px;color:var(--text2)">Calcolo strategia in corso…</div>
       <div id="kamaCloudEquity" style="width:100%;margin-top:10px"></div>
@@ -465,6 +471,8 @@ function renderChartSVG(cd, row){
   if(!N) return;
   const o = cd.open, h = cd.high, l = cd.low, c = cd.close, v = cd.volume;
   const kama = cd.kama_fast || [], kama5 = cd.kama5 || [], cloudTop = cd.kama_cloud_top || [], cloudBottom = cd.kama_cloud_bottom || [], cloudFast = cd.kama_cloud_fast || [], cloudSlow = cd.kama_cloud_slow || [], cloudBull = cd.kama_cloud_bullish || [], ao = cd.ao || [], rsiArr = cd.rsi14 || [], rsi5Arr = cd.rsi5 || [];
+  const showKama5 = document.getElementById('toggleKama5')?.checked !== false;
+  const showKamaCloud = document.getElementById('toggleKamaCloud')?.checked !== false;
   const sarArr = cd.sar || [], sarBull = cd.sar_bullish_series || (cd.sar||[]).map((s,i)=>c[i]>s);
   const bafC = cd.baff || [];
   const renko = cd.renko || [], renkoBrick = cd.renko_brick;
@@ -529,11 +537,11 @@ function renderChartSVG(cd, row){
       const sy = vv => scY(vv, mn, mx, yTop, hh);
       for(let g=0; g<=4; g++){ const vv = mn+(mx-mn)/4*g; txt(PAD.l-4, sy(vv)+3, vv<10?vv.toFixed(3):vv.toFixed(2), '#57606a', 8, 'end'); }
       // KAMA Cloud: riempimento per singola barra, così il colore segue il regime storico.
-      for(let i=1;i<N;i++){
+      if(showKamaCloud) for(let i=1;i<N;i++){
         if(cloudTop[i-1]==null || cloudTop[i]==null || cloudBottom[i-1]==null || cloudBottom[i]==null) continue;
         const pts=[[xPos(i-1),sy(cloudTop[i-1])],[xPos(i),sy(cloudTop[i])],[xPos(i),sy(cloudBottom[i])],[xPos(i-1),sy(cloudBottom[i-1])]]
           .map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-        el('polygon',{points:pts,fill:cloudBull[i]?'#2f9e44':'#e03131',opacity:0.11,stroke:'none'});
+        el('polygon',{points:pts,fill:cloudBull[i]?'#2f9e44':'#e03131',opacity:0.20,stroke:'none'});
       }
       const bw = Math.max(1, PW/N*0.6);
       for(let i=0;i<N;i++){
@@ -546,10 +554,12 @@ function renderChartSVG(cd, row){
       polyline(mm100.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#bc8cff', 1, '8,4');
       polyline(mm50.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#e3b341', 1, '5,3');
       polyline(mm20.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#58a6ff', 1, '3,3');
-      polyline(cloudFast.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#2f9e44', 1.2, '5,3');
-      polyline(cloudSlow.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#e03131', 1.2, '5,3');
+      if(showKamaCloud){
+        polyline(cloudFast.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#2f9e44', 1.5);
+        polyline(cloudSlow.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#e03131', 1.5);
+      }
       polyline(kama.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#f0883e', 1.7);
-      polyline(kama5.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#7048e8', 2.2);
+      if(showKama5) polyline(kama5.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#7048e8', 2.8);
       if(cd.bb_upper) polyline(cd.bb_upper.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#0d9488', 1, '2,2');
       if(cd.bb_lower) polyline(cd.bb_lower.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#0d9488', 1, '2,2');
       if(cd.chandelier_stop) polyline(cd.chandelier_stop.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#cf222e', 1.3, '4,2');
@@ -695,7 +705,7 @@ function renderChartSVG(cd, row){
   const legEl = document.getElementById('chartLegend');
   if(legEl){
     const swf = (color,label) => `<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:${color};display:inline-block;border-radius:2px"></span>${label}</span>`;
-    legEl.innerHTML = [swf('#1a7f37','HA Verde'), swf('#cf222e','HA Rosso'), swf('#f0883e','KAMA 10'), swf('#7048e8','KAMA 5'), swf('#2f9e44','Cloud fast'), swf('#e03131','Cloud slow'), swf('#58a6ff','MM20'), swf('#e3b341','MM50'), swf('#bc8cff','MM100'), swf('#0d9488','Bollinger'),
+    legEl.innerHTML = [swf('#1a7f37','HA Verde'), swf('#cf222e','HA Rosso'), swf('#f0883e','KAMA 10'), ...(showKama5?[swf('#7048e8','KAMA 5')]:[]), ...(showKamaCloud?[swf('#2f9e44','Cloud fast'),swf('#e03131','Cloud slow')]:[]), swf('#58a6ff','MM20'), swf('#e3b341','MM50'), swf('#bc8cff','MM100'), swf('#0d9488','Bollinger'),
       swf('#0969da','BUY2'), swf('#6e40c9','BUY3'), swf('#cf222e','SELL/STOP'), '<span style="display:inline-flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#cf222e;display:inline-block;border-top:2px dashed #cf222e"></span>Chandelier Stop</span>', swf('#7048e8','ZigZag (ATR-adattivo)')].join('');
   }
 }
@@ -722,6 +732,10 @@ async function load(){
     root.innerHTML = buildChartHTML(ROW, CHART);
     renderChartSVG(CHART, ROW);
     renderKamaCloudComparison({dates:CHART.date,closes:CHART.close,highs:CHART.high,lows:CHART.low});
+    ['toggleKama5','toggleKamaCloud'].forEach(id=>{
+      const control=document.getElementById(id);
+      if(control) control.addEventListener('change',()=>renderChartSVG(CHART,ROW));
+    });
   }catch(e){
     root.innerHTML = '<div class="loading">Dati non disponibili: ' + e.message +
       '<br><span style="font-size:11px">Se è la prima installazione, lancia il workflow "Update IWVL Dashboard Data" da GitHub → Actions.</span></div>';
