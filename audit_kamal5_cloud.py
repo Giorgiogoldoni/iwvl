@@ -5,7 +5,7 @@ Il lato short di KAMAL5 aggiorna lo stato del sistema ma non produce P&L short.
 """
 import json, math
 from pathlib import Path
-import numpy as np
+import statistics
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data/charts/IWVL_MI.json"
@@ -85,8 +85,8 @@ def metrics(name, dates, opens, closes, highs, lows, cloud, mode):
         "name": name, "trades": len(trades), "closed_trades": len(closed),
         "open_trade": any(t["status"] == "open" for t in trades),
         "win_rate_pct": round(100 * sum(x > 0 for x in [t["return_pct"] for t in closed]) / len(closed), 2) if closed else None,
-        "avg_trade_pct": round(float(np.mean([t["return_pct"] for t in closed])), 3) if closed else None,
-        "median_trade_pct": round(float(np.median([t["return_pct"] for t in closed])), 3) if closed else None,
+        "avg_trade_pct": round(statistics.mean([t["return_pct"] for t in closed]), 3) if closed else None,
+        "median_trade_pct": round(statistics.median([t["return_pct"] for t in closed]), 3) if closed else None,
         "total_return_pct": round(total * 100, 2), "cagr_pct": round(cagr * 100, 2),
         "max_drawdown_pct": round(maxdd * 100, 2),
         "exposure_pct": round(100 * sum(1 for x in equity if x != 1.0) / n, 2),
