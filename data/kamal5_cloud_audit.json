@@ -2,29 +2,28 @@
   "updated": "2026-12-11",
   "ticker": "IWVL.MI",
   "bars": 504,
-  "buy_hold_return_pct": 64.28,
   "methodology": {
-    "signal": "KAMAL5: chiusura sopra il massimo o sotto il minimo delle 5 barre precedenti; barra corrente esclusa.",
-    "execution": "Ordini eseguiti all'open della seduta successiva al segnale.",
-    "cloud": "KAMA Cloud bullish = distanza media > 0 e linea cloud veloce > linea lenta. La variante 3 esce anche al primo close bearish.",
-    "short": "Lo stato short di KAMAL5 è replicato, ma non si attribuiscono rendimenti short.",
+    "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
+    "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
+    "cloud": "Filtro rialzista = kama_cloud_bullish; variante 3 esce anche al primo close con Cloud bearish.",
+    "short": "Lo stato short di KAMAL5 è replicato per la parità dei segnali, ma non si attribuiscono rendimenti short.",
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
+  "buy_hold_return_pct": 64.28,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
-      "bars": 504,
       "trades": 20,
       "closed_trades": 20,
       "open_trade": false,
-      "win_rate_pct": 60,
+      "win_rate_pct": 60.0,
       "avg_trade_pct": 1.561,
-      "median_trade_pct": 1.02,
+      "median_trade_pct": 0.908,
       "total_return_pct": 32.24,
       "cagr_pct": 15.03,
       "max_drawdown_pct": -9.48,
-      "exposure_pct": 62.7,
+      "exposure_pct": 97.62,
       "last_equity": 1.32238,
       "trade_log": [
         {
@@ -38,7 +37,7 @@
         {
           "entry_date": "2025-01-16",
           "exit_date": "2025-03-05",
-          "entry": 42,
+          "entry": 42.0,
           "exit": 43.2,
           "return_pct": 2.857,
           "status": "closed"
@@ -191,19 +190,34 @@
     },
     {
       "name": "KAMAL5 + filtro KAMA Cloud (uscita KAMAL5)",
-      "bars": 504,
-      "trades": 7,
-      "closed_trades": 7,
+      "trades": 13,
+      "closed_trades": 13,
       "open_trade": false,
-      "win_rate_pct": 85.71,
-      "avg_trade_pct": 1.185,
-      "median_trade_pct": 1.092,
-      "total_return_pct": 8.52,
-      "cagr_pct": 4.18,
-      "max_drawdown_pct": -4.5,
-      "exposure_pct": 23.41,
-      "last_equity": 1.08517,
+      "win_rate_pct": 76.92,
+      "avg_trade_pct": 2.096,
+      "median_trade_pct": 1.04,
+      "total_return_pct": 29.22,
+      "cagr_pct": 13.7,
+      "max_drawdown_pct": -4.73,
+      "exposure_pct": 75.99,
+      "last_equity": 1.29219,
       "trade_log": [
+        {
+          "entry_date": "2025-06-10",
+          "exit_date": "2025-06-24",
+          "entry": 42.975,
+          "exit": 42.46,
+          "return_pct": -1.198,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-07-03",
+          "exit_date": "2025-07-17",
+          "entry": 42.975,
+          "exit": 42.84,
+          "return_pct": -0.314,
+          "status": "closed"
+        },
         {
           "entry_date": "2025-07-24",
           "exit_date": "2025-08-04",
@@ -237,6 +251,14 @@
           "status": "closed"
         },
         {
+          "entry_date": "2025-11-27",
+          "exit_date": "2025-12-18",
+          "entry": 49.46,
+          "exit": 50.28,
+          "return_pct": 1.658,
+          "status": "closed"
+        },
+        {
           "entry_date": "2025-12-30",
           "exit_date": "2026-01-21",
           "entry": 51.14,
@@ -250,6 +272,30 @@
           "entry": 53.61,
           "exit": 54.65,
           "return_pct": 1.94,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-04-17",
+          "exit_date": "2026-06-08",
+          "entry": 57.15,
+          "exit": 67.53,
+          "return_pct": 18.163,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-06-23",
+          "exit_date": "2026-06-30",
+          "entry": 69.76,
+          "exit": 69.93,
+          "return_pct": 0.244,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-08-06",
+          "exit_date": "2026-08-20",
+          "entry": 69.39,
+          "exit": 69.67,
+          "return_pct": 0.404,
           "status": "closed"
         },
         {
@@ -264,19 +310,34 @@
     },
     {
       "name": "KAMAL5 + filtro ingresso e uscita su Cloud bearish",
-      "bars": 504,
-      "trades": 7,
-      "closed_trades": 7,
+      "trades": 13,
+      "closed_trades": 13,
       "open_trade": false,
-      "win_rate_pct": 85.71,
-      "avg_trade_pct": 1.185,
-      "median_trade_pct": 1.092,
-      "total_return_pct": 8.52,
-      "cagr_pct": 4.18,
-      "max_drawdown_pct": -4.5,
-      "exposure_pct": 23.41,
-      "last_equity": 1.08517,
+      "win_rate_pct": 76.92,
+      "avg_trade_pct": 2.092,
+      "median_trade_pct": 1.04,
+      "total_return_pct": 29.16,
+      "cagr_pct": 13.68,
+      "max_drawdown_pct": -4.73,
+      "exposure_pct": 75.99,
+      "last_equity": 1.29158,
       "trade_log": [
+        {
+          "entry_date": "2025-06-10",
+          "exit_date": "2025-06-18",
+          "entry": 42.975,
+          "exit": 42.44,
+          "return_pct": -1.245,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-07-03",
+          "exit_date": "2025-07-17",
+          "entry": 42.975,
+          "exit": 42.84,
+          "return_pct": -0.314,
+          "status": "closed"
+        },
         {
           "entry_date": "2025-07-24",
           "exit_date": "2025-08-04",
@@ -310,6 +371,14 @@
           "status": "closed"
         },
         {
+          "entry_date": "2025-11-27",
+          "exit_date": "2025-12-18",
+          "entry": 49.46,
+          "exit": 50.28,
+          "return_pct": 1.658,
+          "status": "closed"
+        },
+        {
           "entry_date": "2025-12-30",
           "exit_date": "2026-01-21",
           "entry": 51.14,
@@ -323,6 +392,30 @@
           "entry": 53.61,
           "exit": 54.65,
           "return_pct": 1.94,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-04-17",
+          "exit_date": "2026-06-08",
+          "entry": 57.15,
+          "exit": 67.53,
+          "return_pct": 18.163,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-06-23",
+          "exit_date": "2026-06-30",
+          "entry": 69.76,
+          "exit": 69.93,
+          "return_pct": 0.244,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2026-08-06",
+          "exit_date": "2026-08-20",
+          "entry": 69.39,
+          "exit": 69.67,
+          "return_pct": 0.404,
           "status": "closed"
         },
         {
