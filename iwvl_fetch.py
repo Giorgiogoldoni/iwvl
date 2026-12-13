@@ -27,7 +27,7 @@ import engine_scannerv3 as eng
 # --- CONFIGURAZIONE ---
 TICKER = "IWVL.MI"
 NOME = "iShares Edge MSCI World Value Factor UCITS ETF"
-PERIODO = "10y"                          # 2 anni di segnali ed entrate/uscite (standard scannerv3)
+PERIODO = "10y"                          # storico esteso per il backtest PAC e i segnali tecnici
 TZ = ZoneInfo("Europe/Rome")
 CHIUSURA_BORSA = time(17, 45)           # Borsa Italiana chiude 17:30 (+ margine consolidamento)
 MAX_ETA_ULTIMA_BARRA_GG = 6             # oltre: il job fallisce invece di pubblicare dati vecchi
