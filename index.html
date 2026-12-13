@@ -541,7 +541,7 @@ function renderChartSVG(cd, row){
         if(cloudTop[i-1]==null || cloudTop[i]==null || cloudBottom[i-1]==null || cloudBottom[i]==null) continue;
         const pts=[[xPos(i-1),sy(cloudTop[i-1])],[xPos(i),sy(cloudTop[i])],[xPos(i),sy(cloudBottom[i])],[xPos(i-1),sy(cloudBottom[i-1])]]
           .map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-        el('polygon',{points:pts,fill:cloudBull[i]?'#2f9e44':'#e03131',opacity:0.20,stroke:'none'});
+        el('polygon',{points:pts,fill:cloudBull[i]?'#2f9e44':'#e03131',opacity:0.34,stroke:cloudBull[i]?'#2b8a3e':'#c92a2a','stroke-width':0.8});
       }
       const bw = Math.max(1, PW/N*0.6);
       for(let i=0;i<N;i++){
@@ -555,8 +555,8 @@ function renderChartSVG(cd, row){
       polyline(mm50.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#e3b341', 1, '5,3');
       polyline(mm20.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#58a6ff', 1, '3,3');
       if(showKamaCloud){
-        polyline(cloudFast.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#2f9e44', 1.5);
-        polyline(cloudSlow.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#e03131', 1.5);
+        polyline(cloudFast.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#167a32', 2.4);
+        polyline(cloudSlow.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#c01828', 2.4);
       }
       polyline(kama.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#f0883e', 1.7);
       if(showKama5) polyline(kama5.map((vv,i)=>vv!=null?[xPos(i),sy(vv)]:null).filter(Boolean), '#7048e8', 2.8);
