@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-13T19:48:08.860908+00:00",
+  "ticker": "IWVL.MI",
+  "currency": "EUR",
+  "start": "2016-12-12",
+  "end": "2026-12-11",
+  "observations": 2539,
+  "monthly_contribution_eur": 300.0,
+  "installments": 120,
+  "total_contributed_eur": 36000.0,
+  "execution_rule": "Prima chiusura disponibile dal giorno 15 del mese; acquisto al close.",
+  "strategies": {
+    "buy_hold_lump_sum": {
+      "final": 97143.52941,
+      "invested": 36000.0,
+      "cash": 0.0,
+      "irr": 0.1045,
+      "mdd": -0.35113,
+      "invested_to_market": 36000.0
+    },
+    "pac_fixed": {
+      "final": 77501.23566,
+      "invested": 36000.0,
+      "cash": 0.0,
+      "irr": 0.14697,
+      "mdd": -0.35113,
+      "invested_to_market": 36000.0
+    },
+    "pac_dynamic_drawdown": {
+      "final": 76681.7369,
+      "invested": 36000.0,
+      "cash": 1742.20183,
+      "irr": 0.14498,
+      "mdd": -0.34091,
+      "invested_to_market": 34257.79817
+    },
+    "pac_kama5_cloud": {
+      "final": 75707.50939,
+      "invested": 36000.0,
+      "cash": 900.0,
+      "irr": 0.14259,
+      "mdd": -0.35057,
+      "invested_to_market": 35100.0
+    }
+  },
+  "dynamic_rule": "Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi.",
+  "technical_rule": "Le rate si accumulano in liquidità e vengono investite alla prima rata utile in cui Cloud bullish e close > KAMA5.",
+  "limitations": [
+    "Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
+    "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
+    "La strategia KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
+    "Il periodo effettivo dipende dallo storico scaricato da Yahoo Finance."
+  ]
+}
