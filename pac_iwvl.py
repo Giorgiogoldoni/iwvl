@@ -71,14 +71,24 @@ def main():
                 elif mode=="dynamic":
                     buy=min(cash,MONTHLY*weights[j])
                 else:
-                    buy=cash if bool(df.eligible.iloc[i]) else 0.0
+                    buy=0.0
                 shares+=buy/prices[i]; cash-=buy; invested_market+=buy
+            # Il PAC tecnico può investire anche tra due date di versamento:
+            # usa il primo close in cui la condizione KAMA5 + Cloud diventa vera.
+            if mode=="conditional" and cash>0 and bool(df.eligible.iloc[i]):
+                buy=cash
+                shares+=buy/prices[i]; cash=0.0; invested_market+=buy
             value=shares*prices[i]+cash
             if values:
                 prev=values[-1]
                 daily_return=(value-contribution-prev)/prev if prev>0 else 0.0
                 unit_nav*=1+daily_return
             values.append(value); nav_curve.append(unit_nav)
+        # Il PAC dinamico rialloca l'eventuale residuo nell'ultima seduta,
+        # così il budget totale è effettivamente investito entro la fine del test.
+        if mode=="dynamic" and cash>0:
+            shares+=cash/prices[-1]; invested_market+=cash; cash=0.0
+            values[-1]=shares*prices[-1]
         final=float(values[-1]); flows.append((dates[-1],final))
         return {"final":final,"invested":total,"cash":float(cash),"shares":float(shares),
                 "irr":xirr(flows),"mdd":max_drawdown(nav_curve),"invested_to_market":float(invested_market)}
@@ -100,7 +110,7 @@ def main():
       "strategies":{"buy_hold_lump_sum":pack(lump),"pac_fixed":pack(standard),
                     "pac_dynamic_drawdown":pack(dynamic),"pac_kama5_cloud":pack(conditional)},
       "dynamic_rule":"Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi.",
-      "technical_rule":"Le rate si accumulano in liquidità e vengono investite alla prima rata utile in cui Cloud bullish e close > KAMA5.",
+      "technical_rule":"Le rate si accumulano in liquidità e vengono investite al primo close in cui Cloud è bullish e close > KAMA5, anche tra due date di versamento.",
       "limitations":["Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
         "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
         "La strategia KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
