@@ -52,7 +52,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add iwvl.json data/charts regole pac_iwvl.json
+          git add iwvl.json data/charts regole
+          git add -f pac_iwvl.json
           if git diff --cached --quiet; then
             echo "Nessuna modifica da committare"
             exit 0
