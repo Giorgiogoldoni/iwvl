@@ -10,6 +10,8 @@ Repository dedicato esclusivamente all'ETF **IWVL** (iShares Edge MSCI World Val
 - `iwvl.json`: riepilogo, segnali e stato dei motori.
 - `data/charts/IWVL_MI.json`: serie storiche e indicatori del grafico.
 - `regole/`: scheda delle regole operative.
+- `pac_iwvl.py` e `pac_iwvl.json`: motore e risultati del confronto PAC.
+- `pac.html`: pagina dedicata al confronto delle strategie PAC.
 - `.github/workflows/update-iwvl.yml`: aggiornamento automatico e avvio manuale.
 
 ## Indicatori KAMA aggiunti
@@ -25,3 +27,7 @@ Il motore KAMA5 + Cloud è separato dai segnali BUY2/BUY3/SELL/STOP già present
 Il workflow aggiorna i dati nei giorni di borsa e può essere lanciato manualmente da GitHub Actions. Le modifiche a `engine_scannerv3.py`, `iwvl_fetch.py` o alle dipendenze avviano anche un aggiornamento dati.
 
 **Nota di manutenzione:** `engine_scannerv3.py` è una versione dedicata a IWVL. Non sostituirla con una copia generica del motore azionario, altrimenti si perderebbero le estensioni KAMA5 e KAMA Cloud.
+
+## Laboratorio PAC IWVL
+
+Il backtest usa fino a 10 anni di storico, rata mensile di 300 euro e acquisto alla prima chiusura disponibile dal giorno 15. Confronta Buy & Hold lump sum, PAC fisso, PAC dinamico con moltiplicatori legati al drawdown e PAC condizionato da KAMA5 + Cloud. Tutte le strategie PAC hanno lo stesso totale versato; i risultati sono teorici e al lordo di costi, spread e imposte.
