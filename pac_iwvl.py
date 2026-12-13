@@ -85,6 +85,44 @@ def run_period(all_df,months):
         return {"final":final,"invested":total,"cash":float(cash),"shares":float(shares),
                 "irr":xirr(flows),"mdd":max_drawdown(nav_curve),"invested_to_market":float(invested_market)}
 
+    def simulate_extra(mode):
+        shares=0.0; cash=0.0; flows=[]; values=[]; nav_curve=[]; unit_nav=1.0
+        peak=prices[0]; trough=prices[0]; recovery_target=None
+        raw=[]
+        for ix in schedule:
+            dd=float(df.drawdown.iloc[ix-1]) if ix>0 and pd.notna(df.drawdown.iloc[ix-1]) else 0.0
+            raw.append(2.0 if dd<=-.20 else 1.5 if dd<=-.10 else 1.0)
+        norm=[w*len(raw)/sum(raw) for w in raw]
+        for i,p in enumerate(prices):
+            contribution=0.0
+            if p>=peak:
+                peak=p; trough=p; recovery_target=None
+            elif recovery_target is None and p<=peak*0.95:
+                trough=p; recovery_target=trough+(peak-trough)/2.0
+            elif recovery_target is not None:
+                trough=min(trough,p); recovery_target=trough+(peak-trough)/2.0
+            if i in schedule_map:
+                j=schedule_map[i]; contribution=MONTHLY; cash+=contribution
+                flows.append((dates[i],-contribution))
+                if mode=="double":
+                    buy=min(cash,MONTHLY*norm[j]); shares+=buy/p; cash-=buy
+                elif mode=="recovery" and recovery_target is None:
+                    shares+=cash/p; cash=0.0
+            if mode=="recovery" and recovery_target is not None and p>=recovery_target and cash>0:
+                shares+=cash/p; cash=0.0; recovery_target=None; peak=p; trough=p
+            if mode=="hybrid" and cash>0 and bool(df.eligible.iloc[i]):
+                dd=float(df.drawdown.iloc[i]) if pd.notna(df.drawdown.iloc[i]) else 0.0
+                if dd<=-.10 or i in schedule_map:
+                    shares+=cash/p; cash=0.0
+            value=shares*p+cash
+            if values:
+                prev=values[-1]; daily_return=(value-contribution-prev)/prev if prev>0 else 0.0
+                unit_nav*=1+daily_return
+            values.append(value); nav_curve.append(unit_nav)
+        final=float(values[-1]); flows.append((dates[-1],final))
+        return {"final":final,"invested":total,"cash":float(cash),"shares":float(shares),
+                "irr":xirr(flows),"mdd":max_drawdown(nav_curve),"invested_to_market":float(total-cash)}
+    doubled=simulate_extra("double"); recovery=simulate_extra("recovery"); hybrid=simulate_extra("hybrid")
     fixed=simulate("fixed"); dynamic=simulate("dynamic"); technical=simulate("conditional")
     first=schedule[0]; lump_shares=total/prices[first]
     lump_values=lump_shares*prices[first:]
@@ -95,7 +133,7 @@ def run_period(all_df,months):
       "start":dates[0].strftime("%Y-%m-%d"),"end":dates[-1].strftime("%Y-%m-%d"),
       "observations":len(df),"installments":len(schedule),"total_contributed_eur":round(total,2),
       "strategies":{"buy_hold_lump_sum":pack(lump),"pac_fixed":pack(fixed),
-                    "pac_dynamic_drawdown":pack(dynamic),"pac_kama5_cloud":pack(technical)}
+                    "pac_dynamic_drawdown":pack(dynamic),"pac_kama5_cloud":pack(technical), "pac_double_dip":pack(doubled), "pac_dcr_half_recovery":pack(recovery), "pac_kama_cloud_drawdown":pack(hybrid)}
     }
 
 def main():
@@ -121,7 +159,7 @@ def main():
       "limitations":["Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
         "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
         "Il PAC KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
-        "Drawdown PAC calcolato su una curva NAV che neutralizza i versamenti; risultati dipendono dallo storico Yahoo Finance."]
+        "Drawdown PAC calcolato su una curva NAV che neutralizza i versamenti; risultati dipendono dallo storico Yahoo Finance.", "PAC doppio ribasso: rate ponderate 1x, 1,5x da -10%, 2x da -20%, pesi normalizzati a media 1.", "PAC DCR: liquidità accumulata investita quando il prezzo recupera metà della perdita dal massimo al minimo del ciclo; per drawdown inferiori al 5% la rata è investita normalmente.", "PAC KAMA/Cloud + ribassi: rate accumulate investite con Cloud bullish e close sopra KAMA5; a drawdown almeno -10% viene investita la liquidità disponibile."]
     }
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(result,ensure_ascii=False,indent=2))
