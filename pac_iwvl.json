@@ -1,14 +1,223 @@
 {
-  "generated_at": "2026-12-13T19:50:03.736689+00:00",
+  "generated_at": "2026-12-13T19:51:51.134552+00:00",
   "ticker": "IWVL.MI",
   "currency": "EUR",
+  "monthly_contribution_eur": 300.0,
+  "execution_rule": "Prima chiusura disponibile dal giorno 15 del mese; acquisto al close.",
+  "dynamic_rule": "Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi e investita nell'ultima seduta.",
+  "technical_rule": "Le rate si accumulano in liquidità e vengono investite al primo close in cui Cloud è bullish e close > KAMA5, anche tra due date di versamento.",
+  "periods": {
+    "12m": {
+      "start": "2025-12-11",
+      "end": "2026-12-11",
+      "observations": 253,
+      "installments": 12,
+      "total_contributed_eur": 3600.0,
+      "strategies": {
+        "buy_hold_lump_sum": {
+          "final": 4887.8453,
+          "invested": 3600.0,
+          "cash": 0.0,
+          "irr": 0.36263,
+          "mdd": -0.10623,
+          "invested_to_market": 3600.0
+        },
+        "pac_fixed": {
+          "final": 3990.71197,
+          "invested": 3600.0,
+          "cash": 0.0,
+          "irr": 0.21122,
+          "mdd": -0.10623,
+          "invested_to_market": 3600.0
+        },
+        "pac_dynamic_drawdown": {
+          "final": 3990.71197,
+          "invested": 3600.0,
+          "cash": 0.0,
+          "irr": 0.21122,
+          "mdd": -0.10623,
+          "invested_to_market": 3600.0
+        },
+        "pac_kama5_cloud": {
+          "final": 3972.24292,
+          "invested": 3600.0,
+          "cash": 300.0,
+          "irr": 0.20095,
+          "mdd": -0.10207,
+          "invested_to_market": 3300.0
+        }
+      }
+    },
+    "24m": {
+      "start": "2024-12-11",
+      "end": "2026-12-11",
+      "observations": 504,
+      "installments": 24,
+      "total_contributed_eur": 7200.0,
+      "strategies": {
+        "buy_hold_lump_sum": {
+          "final": 11979.97824,
+          "invested": 7200.0,
+          "cash": 0.0,
+          "irr": 0.29241,
+          "mdd": -0.17734,
+          "invested_to_market": 7200.0
+        },
+        "pac_fixed": {
+          "final": 9673.38002,
+          "invested": 7200.0,
+          "cash": 0.0,
+          "irr": 0.31639,
+          "mdd": -0.17734,
+          "invested_to_market": 7200.0
+        },
+        "pac_dynamic_drawdown": {
+          "final": 9646.10843,
+          "invested": 7200.0,
+          "cash": 0.0,
+          "irr": 0.31308,
+          "mdd": -0.17388,
+          "invested_to_market": 7200.0
+        },
+        "pac_kama5_cloud": {
+          "final": 9602.87614,
+          "invested": 7200.0,
+          "cash": 300.0,
+          "irr": 0.30781,
+          "mdd": -0.17901,
+          "invested_to_market": 6900.0
+        }
+      }
+    },
+    "36m": {
+      "start": "2023-12-11",
+      "end": "2026-12-11",
+      "observations": 759,
+      "installments": 36,
+      "total_contributed_eur": 10800.0,
+      "strategies": {
+        "buy_hold_lump_sum": {
+          "final": 20282.42358,
+          "invested": 10800.0,
+          "cash": 0.0,
+          "irr": 0.23465,
+          "mdd": -0.17734,
+          "invested_to_market": 10800.0
+        },
+        "pac_fixed": {
+          "final": 16004.21076,
+          "invested": 10800.0,
+          "cash": 0.0,
+          "irr": 0.27488,
+          "mdd": -0.17734,
+          "invested_to_market": 10800.0
+        },
+        "pac_dynamic_drawdown": {
+          "final": 15977.27393,
+          "invested": 10800.0,
+          "cash": 0.0,
+          "irr": 0.27362,
+          "mdd": -0.17594,
+          "invested_to_market": 10800.0
+        },
+        "pac_kama5_cloud": {
+          "final": 15904.11442,
+          "invested": 10800.0,
+          "cash": 300.0,
+          "irr": 0.2702,
+          "mdd": -0.17774,
+          "invested_to_market": 10500.0
+        }
+      }
+    },
+    "60m": {
+      "start": "2021-12-13",
+      "end": "2026-12-11",
+      "observations": 1269,
+      "installments": 60,
+      "total_contributed_eur": 18000.0,
+      "strategies": {
+        "buy_hold_lump_sum": {
+          "final": 38227.77778,
+          "invested": 18000.0,
+          "cash": 0.0,
+          "irr": 0.16298,
+          "mdd": -0.17734,
+          "invested_to_market": 18000.0
+        },
+        "pac_fixed": {
+          "final": 30784.61431,
+          "invested": 18000.0,
+          "cash": 0.0,
+          "irr": 0.21705,
+          "mdd": -0.17734,
+          "invested_to_market": 18000.0
+        },
+        "pac_dynamic_drawdown": {
+          "final": 30580.72062,
+          "invested": 18000.0,
+          "cash": 0.0,
+          "irr": 0.21429,
+          "mdd": -0.17397,
+          "invested_to_market": 18000.0
+        },
+        "pac_kama5_cloud": {
+          "final": 30505.20136,
+          "invested": 18000.0,
+          "cash": 300.0,
+          "irr": 0.21326,
+          "mdd": -0.17749,
+          "invested_to_market": 17700.0
+        }
+      }
+    },
+    "120m": {
+      "start": "2016-12-12",
+      "end": "2026-12-11",
+      "observations": 2539,
+      "installments": 120,
+      "total_contributed_eur": 36000.0,
+      "strategies": {
+        "buy_hold_lump_sum": {
+          "final": 97143.52941,
+          "invested": 36000.0,
+          "cash": 0.0,
+          "irr": 0.1045,
+          "mdd": -0.35113,
+          "invested_to_market": 36000.0
+        },
+        "pac_fixed": {
+          "final": 77501.23566,
+          "invested": 36000.0,
+          "cash": 0.0,
+          "irr": 0.14697,
+          "mdd": -0.35113,
+          "invested_to_market": 36000.0
+        },
+        "pac_dynamic_drawdown": {
+          "final": 76681.7369,
+          "invested": 36000.0,
+          "cash": 0.0,
+          "irr": 0.14498,
+          "mdd": -0.34091,
+          "invested_to_market": 36000.0
+        },
+        "pac_kama5_cloud": {
+          "final": 76513.16558,
+          "invested": 36000.0,
+          "cash": 300.0,
+          "irr": 0.14457,
+          "mdd": -0.35058,
+          "invested_to_market": 35700.0
+        }
+      }
+    }
+  },
   "start": "2016-12-12",
   "end": "2026-12-11",
   "observations": 2539,
-  "monthly_contribution_eur": 300.0,
   "installments": 120,
   "total_contributed_eur": 36000.0,
-  "execution_rule": "Prima chiusura disponibile dal giorno 15 del mese; acquisto al close.",
   "strategies": {
     "buy_hold_lump_sum": {
       "final": 97143.52941,
@@ -43,12 +252,10 @@
       "invested_to_market": 35700.0
     }
   },
-  "dynamic_rule": "Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi.",
-  "technical_rule": "Le rate si accumulano in liquidità e vengono investite al primo close in cui Cloud è bullish e close > KAMA5, anche tra due date di versamento.",
   "limitations": [
     "Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
     "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
-    "La strategia KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
-    "Il periodo effettivo dipende dallo storico scaricato da Yahoo Finance."
+    "Il PAC KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
+    "Drawdown PAC calcolato su una curva NAV che neutralizza i versamenti; risultati dipendono dallo storico Yahoo Finance."
   ]
 }
