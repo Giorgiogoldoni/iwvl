@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:48:08.860908+00:00",
+  "generated_at": "2026-12-13T19:50:03.736689+00:00",
   "ticker": "IWVL.MI",
   "currency": "EUR",
   "start": "2016-12-12",
@@ -29,22 +29,22 @@
     "pac_dynamic_drawdown": {
       "final": 76681.7369,
       "invested": 36000.0,
-      "cash": 1742.20183,
+      "cash": 0.0,
       "irr": 0.14498,
       "mdd": -0.34091,
-      "invested_to_market": 34257.79817
+      "invested_to_market": 36000.0
     },
     "pac_kama5_cloud": {
-      "final": 75707.50939,
+      "final": 76513.16558,
       "invested": 36000.0,
-      "cash": 900.0,
-      "irr": 0.14259,
-      "mdd": -0.35057,
-      "invested_to_market": 35100.0
+      "cash": 300.0,
+      "irr": 0.14457,
+      "mdd": -0.35058,
+      "invested_to_market": 35700.0
     }
   },
   "dynamic_rule": "Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi.",
-  "technical_rule": "Le rate si accumulano in liquidità e vengono investite alla prima rata utile in cui Cloud bullish e close > KAMA5.",
+  "technical_rule": "Le rate si accumulano in liquidità e vengono investite al primo close in cui Cloud è bullish e close > KAMA5, anche tra due date di versamento.",
   "limitations": [
     "Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
     "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
