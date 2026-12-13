@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:51:51.134552+00:00",
+  "generated_at": "2026-12-13T19:57:58.248729+00:00",
   "ticker": "IWVL.MI",
   "currency": "EUR",
   "monthly_contribution_eur": 300.0,
@@ -45,6 +45,30 @@
           "irr": 0.20095,
           "mdd": -0.10207,
           "invested_to_market": 3300.0
+        },
+        "pac_double_dip": {
+          "final": 3990.71197,
+          "invested": 3600.0,
+          "cash": 0.0,
+          "irr": 0.21122,
+          "mdd": -0.10623,
+          "invested_to_market": 3600.0
+        },
+        "pac_dcr_half_recovery": {
+          "final": 3983.45132,
+          "invested": 3600.0,
+          "cash": 0.0,
+          "irr": 0.20718,
+          "mdd": -0.10124,
+          "invested_to_market": 3600.0
+        },
+        "pac_kama_cloud_drawdown": {
+          "final": 3979.20243,
+          "invested": 3600.0,
+          "cash": 900.0,
+          "irr": 0.20482,
+          "mdd": -0.08718,
+          "invested_to_market": 2700.0
         }
       }
     },
@@ -86,6 +110,30 @@
           "irr": 0.30781,
           "mdd": -0.17901,
           "invested_to_market": 6900.0
+        },
+        "pac_double_dip": {
+          "final": 9646.10843,
+          "invested": 7200.0,
+          "cash": 116.32653,
+          "irr": 0.31308,
+          "mdd": -0.17388,
+          "invested_to_market": 7083.67347
+        },
+        "pac_dcr_half_recovery": {
+          "final": 9648.74986,
+          "invested": 7200.0,
+          "cash": 0.0,
+          "irr": 0.3134,
+          "mdd": -0.178,
+          "invested_to_market": 7200.0
+        },
+        "pac_kama_cloud_drawdown": {
+          "final": 9614.8782,
+          "invested": 7200.0,
+          "cash": 900.0,
+          "irr": 0.30927,
+          "mdd": -0.14089,
+          "invested_to_market": 6300.0
         }
       }
     },
@@ -127,6 +175,30 @@
           "irr": 0.2702,
           "mdd": -0.17774,
           "invested_to_market": 10500.0
+        },
+        "pac_double_dip": {
+          "final": 15985.87972,
+          "invested": 10800.0,
+          "cash": 78.08219,
+          "irr": 0.27402,
+          "mdd": -0.17516,
+          "invested_to_market": 10721.91781
+        },
+        "pac_dcr_half_recovery": {
+          "final": 15979.5806,
+          "invested": 10800.0,
+          "cash": 0.0,
+          "irr": 0.27373,
+          "mdd": -0.1775,
+          "invested_to_market": 10800.0
+        },
+        "pac_kama_cloud_drawdown": {
+          "final": 15882.93791,
+          "invested": 10800.0,
+          "cash": 900.0,
+          "irr": 0.26921,
+          "mdd": -0.16875,
+          "invested_to_market": 9900.0
         }
       }
     },
@@ -168,6 +240,30 @@
           "irr": 0.21326,
           "mdd": -0.17749,
           "invested_to_market": 17700.0
+        },
+        "pac_double_dip": {
+          "final": 30753.30329,
+          "invested": 18000.0,
+          "cash": 93.44262,
+          "irr": 0.21662,
+          "mdd": -0.17565,
+          "invested_to_market": 17906.55738
+        },
+        "pac_dcr_half_recovery": {
+          "final": 30693.49721,
+          "invested": 18000.0,
+          "cash": 0.0,
+          "irr": 0.21582,
+          "mdd": -0.1774,
+          "invested_to_market": 18000.0
+        },
+        "pac_kama_cloud_drawdown": {
+          "final": 30291.30244,
+          "invested": 18000.0,
+          "cash": 900.0,
+          "irr": 0.21035,
+          "mdd": -0.17423,
+          "invested_to_market": 17100.0
         }
       }
     },
@@ -209,6 +305,30 @@
           "irr": 0.14457,
           "mdd": -0.35058,
           "invested_to_market": 35700.0
+        },
+        "pac_double_dip": {
+          "final": 76880.86665,
+          "invested": 36000.0,
+          "cash": 1437.93103,
+          "irr": 0.14547,
+          "mdd": -0.33034,
+          "invested_to_market": 34562.06897
+        },
+        "pac_dcr_half_recovery": {
+          "final": 76624.31638,
+          "invested": 36000.0,
+          "cash": 0.0,
+          "irr": 0.14484,
+          "mdd": -0.35058,
+          "invested_to_market": 36000.0
+        },
+        "pac_kama_cloud_drawdown": {
+          "final": 76050.71296,
+          "invested": 36000.0,
+          "cash": 900.0,
+          "irr": 0.14344,
+          "mdd": -0.35057,
+          "invested_to_market": 35100.0
         }
       }
     }
@@ -250,12 +370,39 @@
       "irr": 0.14457,
       "mdd": -0.35058,
       "invested_to_market": 35700.0
+    },
+    "pac_double_dip": {
+      "final": 76880.86665,
+      "invested": 36000.0,
+      "cash": 1437.93103,
+      "irr": 0.14547,
+      "mdd": -0.33034,
+      "invested_to_market": 34562.06897
+    },
+    "pac_dcr_half_recovery": {
+      "final": 76624.31638,
+      "invested": 36000.0,
+      "cash": 0.0,
+      "irr": 0.14484,
+      "mdd": -0.35058,
+      "invested_to_market": 36000.0
+    },
+    "pac_kama_cloud_drawdown": {
+      "final": 76050.71296,
+      "invested": 36000.0,
+      "cash": 900.0,
+      "irr": 0.14344,
+      "mdd": -0.35057,
+      "invested_to_market": 35100.0
     }
   },
   "limitations": [
     "Risultati teorici, senza commissioni, spread, fiscalità o interessi sulla liquidità.",
     "Buy & Hold investe l'intero capitale alla prima data, quindi ha esposizione anticipata rispetto al PAC.",
     "Il PAC KAMA5 + Cloud può terminare con liquidità non investita; tale liquidità è inclusa nel valore finale.",
-    "Drawdown PAC calcolato su una curva NAV che neutralizza i versamenti; risultati dipendono dallo storico Yahoo Finance."
+    "Drawdown PAC calcolato su una curva NAV che neutralizza i versamenti; risultati dipendono dallo storico Yahoo Finance.",
+    "PAC doppio ribasso: rate ponderate 1x, 1,5x da -10%, 2x da -20%, pesi normalizzati a media 1.",
+    "PAC DCR: liquidità accumulata investita quando il prezzo recupera metà della perdita dal massimo al minimo del ciclo; per drawdown inferiori al 5% la rata è investita normalmente.",
+    "PAC KAMA/Cloud + ribassi: rate accumulate investite con Cloud bullish e close sopra KAMA5; a drawdown almeno -10% viene investita la liquidità disponibile."
   ]
 }
