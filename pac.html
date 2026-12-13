@@ -3,23 +3,33 @@
 <title>IWVL · Analisi PAC</title>
 <style>
 :root{--line:#d0d7de;--ink:#24292f;--muted:#57606a;--blue:#0969da;--panel:#f6f8fa}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px Arial,sans-serif}
-header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:21px;margin:0}a{color:var(--blue);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:18px}.sub{color:var(--muted);font-size:13px;margin:7px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:8px;padding:13px}.card h3{font-size:13px;margin:0 0 10px;color:var(--muted)}.big{font-size:23px;font-weight:700}.small{font-size:12px;color:var(--muted);margin-top:5px}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:var(--panel)}section{margin:24px 0}h2{font-size:17px}li{margin:7px 0;line-height:1.4}.note{background:var(--panel);padding:12px;border-radius:7px;color:var(--muted);line-height:1.5}.status{padding:18px;color:var(--muted)}
+header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:21px;margin:0}a{color:var(--blue);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:18px}.sub{color:var(--muted);font-size:13px;margin:7px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:8px;padding:13px}.card h3{font-size:13px;margin:0 0 10px;color:var(--muted)}.big{font-size:23px;font-weight:700}.small{font-size:12px;color:var(--muted);margin-top:5px}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{background:var(--panel)}section{margin:24px 0}h2{font-size:17px}li{margin:7px 0;line-height:1.4}.note{background:var(--panel);padding:12px;border-radius:7px;color:var(--muted);line-height:1.5}.status{padding:18px;color:var(--muted)}select{padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px}
 </style></head><body><header><h1>IWVL · Laboratorio PAC</h1><a href="index.html">← Dashboard IWVL</a><span id="updated" class="sub"></span></header>
 <div class="wrap"><p class="sub">Confronto a capitale versato uguale: PAC fisso, PAC dinamico sui ribassi, PAC KAMA5 + Cloud e investimento lump sum.</p>
-<div id="status" class="status">Caricamento risultati…</div><div id="content" hidden><div class="grid" id="cards"></div>
+<div id="status" class="status">Caricamento risultati…</div><div id="content" hidden>
+<section><label for="horizon"><b>Periodo di analisi</b> </label> <select id="horizon"></select><span id="periodMeta" class="sub"></span></section>
+<div class="grid" id="cards"></div>
 <section><h2>Confronto delle strategie</h2><div style="overflow-x:auto"><table id="table"></table></div></section>
-<section><h2>Regole</h2><ul><li><b>PAC fisso:</b> rata costante, acquisto alla prima chiusura disponibile dal giorno 15.</li><li><b>PAC dinamico:</b> aumenta il peso degli acquisti in base al drawdown dal massimo mobile a 252 sedute. I pesi sono normalizzati per mantenere invariato il totale versato; eventuale liquidità residua viene riportata.</li><li><b>PAC KAMA5 + Cloud:</b> le rate restano in liquidità finché Cloud è bullish e IWVL chiude sopra KAMA5; il saldo viene investito quando la condizione si verifica.</li><li><b>Buy & Hold:</b> tutto il capitale previsto dal piano viene investito alla prima data dello storico.</li></ul></section>
+<section><h2>Regole</h2><ul><li><b>PAC fisso:</b> rata costante, acquisto alla prima chiusura disponibile dal giorno 15.</li><li><b>PAC dinamico:</b> aumenta il peso degli acquisti in base al drawdown dal massimo mobile a 252 sedute. I pesi sono normalizzati per mantenere invariato il totale versato; l'eventuale residuo viene investito nell'ultima seduta.</li><li><b>PAC KAMA5 + Cloud:</b> le rate restano in liquidità finché Cloud è bullish e IWVL chiude sopra KAMA5; il saldo viene investito al primo close che soddisfa la condizione, anche tra due rate.</li><li><b>Buy & Hold:</b> tutto il capitale previsto dal piano viene investito alla prima data dello storico.</li></ul></section>
 <section><h2>Avvertenze metodologiche</h2><div class="note" id="limits"></div></section></div></div>
 <script>
 const eur=x=>x==null?'—':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
 const pct=x=>x==null?'—':(x*100).toFixed(2).replace('.',',')+'%';
 const names={buy_hold_lump_sum:'Buy & Hold (lump sum)',pac_fixed:'PAC fisso',pac_dynamic_drawdown:'PAC dinamico drawdown',pac_kama5_cloud:'PAC KAMA5 + Cloud'};
-fetch('pac_iwvl.json?t='+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
-document.getElementById('status').hidden=true;document.getElementById('content').hidden=false;
-document.getElementById('updated').textContent='Aggiornamento: '+new Date(d.generated_at).toLocaleString('it-IT');
-const keys=Object.keys(names),s=d.strategies;
+let DATA=null;
+function render(key){
+const d=DATA.periods[key],s=d.strategies,keys=Object.keys(names);
+document.getElementById('periodMeta').textContent=' · '+d.start+' – '+d.end+' · '+d.observations+' sedute · '+d.installments+' rate · versato '+eur(d.total_contributed_eur);
 document.getElementById('cards').innerHTML=keys.map(k=>'<div class="card"><h3>'+names[k]+'</h3><div class="big">'+eur(s[k].final)+'</div><div class="small">XIRR: '+pct(s[k].irr)+' · Max DD: '+pct(s[k].mdd)+'</div></div>').join('');
 document.getElementById('table').innerHTML='<thead><tr><th>Strategia</th><th>Versato</th><th>Valore finale</th><th>Liquidità</th><th>XIRR</th><th>Max DD</th></tr></thead><tbody>'+keys.map(k=>'<tr><td>'+names[k]+'</td><td>'+eur(s[k].invested)+'</td><td><b>'+eur(s[k].final)+'</b></td><td>'+eur(s[k].cash)+'</td><td>'+pct(s[k].irr)+'</td><td>'+pct(s[k].mdd)+'</td></tr>').join('')+'</tbody>';
-document.getElementById('limits').innerHTML='Periodo: '+d.start+' – '+d.end+' ('+d.observations+' sedute). '+d.installments+' rate da '+eur(d.monthly_contribution_eur)+', totale versato '+eur(d.total_contributed_eur)+'. '+d.execution_rule+'<br><br>'+d.limitations.join('<br><br>');
+}
+fetch('pac_iwvl.json?t='+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+DATA=d;document.getElementById('status').hidden=true;document.getElementById('content').hidden=false;
+document.getElementById('updated').textContent='Aggiornamento: '+new Date(d.generated_at).toLocaleString('it-IT');
+const sel=document.getElementById('horizon');
+const labels={'12m':'12 mesi','24m':'24 mesi','36m':'36 mesi','60m':'60 mesi','120m':'10 anni'};
+sel.innerHTML=Object.keys(d.periods).map(k=>'<option value="'+k+'">'+labels[k]+'</option>').join('');
+sel.value='120m';sel.addEventListener('change',()=>render(sel.value));render(sel.value);
+document.getElementById('limits').innerHTML='Rata mensile: '+eur(d.monthly_contribution_eur)+'. '+d.execution_rule+'<br><br>'+d.dynamic_rule+'<br><br>'+d.technical_rule+'<br><br>'+d.limitations.join('<br><br>');
 }).catch(e=>document.getElementById('status').textContent='Risultati PAC non disponibili: '+e.message+'. Eseguire il workflow GitHub Actions.');
 </script></body></html>
