@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-11",
   "ticker": "IWVL.MI",
-  "bars": 504,
+  "bars": 2539,
   "methodology": {
     "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
     "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
@@ -10,22 +10,102 @@
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
-  "buy_hold_return_pct": 64.28,
+  "buy_hold_return_pct": 174.2,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
-      "trades": 20,
-      "closed_trades": 20,
+      "trades": 110,
+      "closed_trades": 110,
       "open_trade": false,
-      "win_rate_pct": 60.0,
-      "avg_trade_pct": 1.561,
-      "median_trade_pct": 0.908,
-      "total_return_pct": 32.24,
-      "cagr_pct": 15.03,
-      "max_drawdown_pct": -9.48,
-      "exposure_pct": 97.62,
-      "last_equity": 1.32238,
+      "win_rate_pct": 52.73,
+      "avg_trade_pct": 0.481,
+      "median_trade_pct": 0.179,
+      "total_return_pct": 58.6,
+      "cagr_pct": 4.69,
+      "max_drawdown_pct": -14.86,
+      "exposure_pct": 99.68,
+      "last_equity": 1.58599,
       "trade_log": [
+        {
+          "entry_date": "2023-10-11",
+          "exit_date": "2023-10-20",
+          "entry": 35.445,
+          "exit": 34.425,
+          "return_pct": -2.878,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-11-02",
+          "exit_date": "2024-01-12",
+          "entry": 34.51,
+          "exit": 37.03,
+          "return_pct": 7.302,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-01-23",
+          "exit_date": "2024-02-12",
+          "entry": 37.245,
+          "exit": 37.545,
+          "return_pct": 0.805,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-02-13",
+          "exit_date": "2024-04-08",
+          "entry": 37.95,
+          "exit": 39.75,
+          "return_pct": 4.743,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-04-24",
+          "exit_date": "2024-05-24",
+          "entry": 39.48,
+          "exit": 39.68,
+          "return_pct": 0.507,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-06-25",
+          "exit_date": "2024-07-25",
+          "entry": 39.76,
+          "exit": 39.87,
+          "return_pct": 0.277,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-08-01",
+          "exit_date": "2024-08-05",
+          "entry": 40.345,
+          "exit": 37.145,
+          "return_pct": -7.932,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-08-14",
+          "exit_date": "2024-09-05",
+          "entry": 38.27,
+          "exit": 39.33,
+          "return_pct": 2.77,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-09-16",
+          "exit_date": "2024-10-23",
+          "entry": 39.385,
+          "exit": 40.705,
+          "return_pct": 3.352,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-11-07",
+          "exit_date": "2024-12-16",
+          "entry": 41.4,
+          "exit": 41.49,
+          "return_pct": 0.217,
+          "status": "closed"
+        },
         {
           "entry_date": "2025-01-03",
           "exit_date": "2025-01-13",
@@ -190,24 +270,160 @@
     },
     {
       "name": "KAMAL5 + filtro KAMA Cloud (uscita KAMAL5)",
-      "trades": 13,
-      "closed_trades": 13,
+      "trades": 73,
+      "closed_trades": 73,
       "open_trade": false,
-      "win_rate_pct": 76.92,
-      "avg_trade_pct": 2.096,
-      "median_trade_pct": 1.04,
-      "total_return_pct": 29.22,
-      "cagr_pct": 13.7,
-      "max_drawdown_pct": -4.73,
-      "exposure_pct": 75.99,
-      "last_equity": 1.29219,
+      "win_rate_pct": 52.05,
+      "avg_trade_pct": 0.496,
+      "median_trade_pct": 0.217,
+      "total_return_pct": 39.46,
+      "cagr_pct": 3.36,
+      "max_drawdown_pct": -14.15,
+      "exposure_pct": 92.0,
+      "last_equity": 1.39455,
       "trade_log": [
         {
-          "entry_date": "2025-06-10",
+          "entry_date": "2023-05-24",
+          "exit_date": "2023-05-26",
+          "entry": 33.55,
+          "exit": 33.245,
+          "return_pct": -0.909,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-06-05",
+          "exit_date": "2023-06-21",
+          "entry": 34.215,
+          "exit": 34.68,
+          "return_pct": 1.359,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-07-04",
+          "exit_date": "2023-07-07",
+          "entry": 34.95,
+          "exit": 34.15,
+          "return_pct": -2.289,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-07-20",
+          "exit_date": "2023-08-04",
+          "entry": 34.785,
+          "exit": 35.055,
+          "return_pct": 0.776,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-08-29",
+          "exit_date": "2023-09-25",
+          "entry": 35.07,
+          "exit": 35.82,
+          "return_pct": 2.139,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-12-04",
+          "exit_date": "2024-01-12",
+          "entry": 35.76,
+          "exit": 37.03,
+          "return_pct": 3.551,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-01-23",
+          "exit_date": "2024-02-12",
+          "entry": 37.245,
+          "exit": 37.545,
+          "return_pct": 0.805,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-02-13",
+          "exit_date": "2024-04-08",
+          "entry": 37.95,
+          "exit": 39.75,
+          "return_pct": 4.743,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-05-13",
+          "exit_date": "2024-05-24",
+          "entry": 39.61,
+          "exit": 39.68,
+          "return_pct": 0.177,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-07-05",
+          "exit_date": "2024-07-25",
+          "entry": 39.87,
+          "exit": 39.87,
+          "return_pct": 0.0,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-08-30",
+          "exit_date": "2024-09-05",
+          "entry": 39.995,
+          "exit": 39.33,
+          "return_pct": -1.663,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-09-20",
+          "exit_date": "2024-10-23",
+          "entry": 39.895,
+          "exit": 40.705,
+          "return_pct": 2.03,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-11-07",
+          "exit_date": "2024-12-16",
+          "entry": 41.4,
+          "exit": 41.49,
+          "return_pct": 0.217,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-01-03",
+          "exit_date": "2025-01-13",
+          "entry": 41.51,
+          "exit": 41.12,
+          "return_pct": -0.94,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-01-16",
+          "exit_date": "2025-03-05",
+          "entry": 42.0,
+          "exit": 43.2,
+          "return_pct": 2.857,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-03-20",
+          "exit_date": "2025-03-31",
+          "entry": 43.575,
+          "exit": 42.22,
+          "return_pct": -3.11,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-05-19",
+          "exit_date": "2025-05-26",
+          "entry": 42.715,
+          "exit": 42.265,
+          "return_pct": -1.053,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-06-09",
           "exit_date": "2025-06-24",
-          "entry": 42.975,
+          "entry": 42.83,
           "exit": 42.46,
-          "return_pct": -1.198,
+          "return_pct": -0.864,
           "status": "closed"
         },
         {
@@ -310,24 +526,160 @@
     },
     {
       "name": "KAMAL5 + filtro ingresso e uscita su Cloud bearish",
-      "trades": 13,
-      "closed_trades": 13,
+      "trades": 73,
+      "closed_trades": 73,
       "open_trade": false,
-      "win_rate_pct": 76.92,
-      "avg_trade_pct": 2.092,
-      "median_trade_pct": 1.04,
-      "total_return_pct": 29.16,
-      "cagr_pct": 13.68,
-      "max_drawdown_pct": -4.73,
-      "exposure_pct": 75.99,
-      "last_equity": 1.29158,
+      "win_rate_pct": 53.42,
+      "avg_trade_pct": 0.523,
+      "median_trade_pct": 0.221,
+      "total_return_pct": 42.3,
+      "cagr_pct": 3.56,
+      "max_drawdown_pct": -14.15,
+      "exposure_pct": 92.0,
+      "last_equity": 1.42296,
       "trade_log": [
         {
-          "entry_date": "2025-06-10",
+          "entry_date": "2023-05-24",
+          "exit_date": "2023-05-26",
+          "entry": 33.55,
+          "exit": 33.245,
+          "return_pct": -0.909,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-06-05",
+          "exit_date": "2023-06-21",
+          "entry": 34.215,
+          "exit": 34.68,
+          "return_pct": 1.359,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-07-04",
+          "exit_date": "2023-07-07",
+          "entry": 34.95,
+          "exit": 34.15,
+          "return_pct": -2.289,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-07-20",
+          "exit_date": "2023-08-04",
+          "entry": 34.785,
+          "exit": 35.055,
+          "return_pct": 0.776,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-08-29",
+          "exit_date": "2023-09-25",
+          "entry": 35.07,
+          "exit": 35.82,
+          "return_pct": 2.139,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2023-12-04",
+          "exit_date": "2024-01-12",
+          "entry": 35.76,
+          "exit": 37.03,
+          "return_pct": 3.551,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-01-23",
+          "exit_date": "2024-02-12",
+          "entry": 37.245,
+          "exit": 37.545,
+          "return_pct": 0.805,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-02-13",
+          "exit_date": "2024-04-08",
+          "entry": 37.95,
+          "exit": 39.75,
+          "return_pct": 4.743,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-05-13",
+          "exit_date": "2024-05-24",
+          "entry": 39.61,
+          "exit": 39.68,
+          "return_pct": 0.177,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-07-05",
+          "exit_date": "2024-07-25",
+          "entry": 39.87,
+          "exit": 39.87,
+          "return_pct": 0.0,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-08-30",
+          "exit_date": "2024-09-05",
+          "entry": 39.995,
+          "exit": 39.33,
+          "return_pct": -1.663,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-09-20",
+          "exit_date": "2024-10-23",
+          "entry": 39.895,
+          "exit": 40.705,
+          "return_pct": 2.03,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2024-11-07",
+          "exit_date": "2024-12-16",
+          "entry": 41.4,
+          "exit": 41.49,
+          "return_pct": 0.217,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-01-03",
+          "exit_date": "2025-01-13",
+          "entry": 41.51,
+          "exit": 41.12,
+          "return_pct": -0.94,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-01-16",
+          "exit_date": "2025-03-05",
+          "entry": 42.0,
+          "exit": 43.2,
+          "return_pct": 2.857,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-03-20",
+          "exit_date": "2025-03-31",
+          "entry": 43.575,
+          "exit": 42.22,
+          "return_pct": -3.11,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-05-19",
+          "exit_date": "2025-05-26",
+          "entry": 42.715,
+          "exit": 42.265,
+          "return_pct": -1.053,
+          "status": "closed"
+        },
+        {
+          "entry_date": "2025-06-09",
           "exit_date": "2025-06-18",
-          "entry": 42.975,
+          "entry": 42.83,
           "exit": 42.44,
-          "return_pct": -1.245,
+          "return_pct": -0.911,
           "status": "closed"
         },
         {
