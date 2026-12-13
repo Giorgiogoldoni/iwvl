@@ -6,6 +6,8 @@ on:
     paths:
       - 'engine_scannerv3.py'
       - 'iwvl_fetch.py'
+      - 'pac_iwvl.py'
+      - 'pac.html'
       - 'requirements.txt'
       - '.github/workflows/update-iwvl.yml'
   schedule:
@@ -43,11 +45,14 @@ jobs:
       - name: Run Fetch Script
         run: python iwvl_fetch.py
 
+      - name: Run PAC Backtest
+        run: python pac_iwvl.py
+
       - name: Commit and Push Changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add iwvl.json data/charts regole
+          git add iwvl.json data/charts regole pac_iwvl.json
           if git diff --cached --quiet; then
             echo "Nessuna modifica da committare"
             exit 0
