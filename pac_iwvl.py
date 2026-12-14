@@ -36,7 +36,7 @@ def pack(obj):
     return {k:(round(v,5) if isinstance(v,float) and math.isfinite(v) else None)
             for k,v in obj.items() if k!="shares"}
 
-def run_period(all_df,months):
+def run_period(all_df,months,purchase_day=15):
     end=all_df.date.iloc[-1]
     start=end-pd.DateOffset(months=months)
     df=all_df[all_df.date>=start].copy().reset_index(drop=True)
@@ -44,9 +44,18 @@ def run_period(all_df,months):
     periods=pd.period_range(df.date.iloc[0].to_period("M"),df.date.iloc[-1].to_period("M"),freq="M")
     schedule=[]
     for m in periods:
-        target=pd.Timestamp(year=m.year,month=m.month,day=15)
-        ix=df.index[df.date>=target]
-        if len(ix): schedule.append(int(ix[0]))
+        month_mask=(df.date.dt.year==m.year)&(df.date.dt.month==m.month)
+        month_ix=df.index[month_mask]
+        if len(month_ix)==0: continue
+        if purchase_day=="last":
+            schedule.append(int(month_ix[-1]))
+        elif purchase_day=="first":
+            schedule.append(int(month_ix[0]))
+        else:
+            target=pd.Timestamp(year=m.year,month=m.month,day=int(purchase_day))
+            ix=df.index[df.date>=target]
+            ix=[int(i) for i in ix if df.date.iloc[i].to_period("M")==m]
+            if ix: schedule.append(ix[0])
     if len(schedule)<max(6,months-1): raise ValueError(f"Rate insufficienti per {months} mesi: {len(schedule)}")
     total=MONTHLY*len(schedule)
     dates=df.date.tolist(); prices=df.close.to_numpy(float)
