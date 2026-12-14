@@ -146,11 +146,14 @@ def main():
     df["rolling_high"]=df.close.rolling(TRADING_DAYS,min_periods=20).max()
     df["drawdown"]=df.close/df.rolling_high-1
     df["eligible"]=df.cloud_bull.fillna(False).astype(bool) & (df.close>df.kama5)
-    periods={f"{h}m":run_period(df,h) for h in HORIZONS}
+    periods={f"{h}m":run_period(df,h,15) for h in HORIZONS}
+    purchase_days=["first",5,10,15,20,25,"last"]
+    sensitivity={str(day):{f"{h}m":run_period(df,h,day) for h in HORIZONS} for day in purchase_days}
     full=periods["120m"]
     result={
       "generated_at":pd.Timestamp.now(tz="UTC").isoformat(),"ticker":"IWVL.MI","currency":"EUR",
       "monthly_contribution_eur":MONTHLY,"execution_rule":"Prima chiusura disponibile dal giorno 15 del mese; acquisto al close.",
+      "purchase_day_sensitivity":{"days":purchase_days,"labels":{"first":"Primo giorno di borsa","5":"Dal giorno 5","10":"Dal giorno 10","15":"Dal giorno 15 (baseline)","20":"Dal giorno 20","25":"Dal giorno 25","last":"Ultimo giorno di borsa"},"periods":sensitivity},
       "dynamic_rule":"Moltiplicatore 1,00x; 1,25x da drawdown -5%; 1,50x da -10%; 1,75x da -15%; 2,00x da -20%. Pesi normalizzati a media 1; liquidità residua riportata ai mesi successivi e investita nell'ultima seduta.",
       "technical_rule":"Le rate si accumulano in liquidità e vengono investite al primo close in cui Cloud è bullish e close > KAMA5, anche tra due date di versamento.",
       "periods":periods,"start":full["start"],"end":full["end"],"observations":len(df),
