@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:04:05.010194+00:00",
+  "generated_at": "2026-12-14T23:14:45.452428+00:00",
   "ticker": "IWVL.MI",
   "currency": "EUR",
   "monthly_contribution_eur": 300.0,
@@ -286,22 +286,22 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99533.89121,
+              "final": 99712.69461,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10618,
+              "irr": 0.10644,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 78289.58715,
+              "final": 78291.06486,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14718,
@@ -309,7 +309,7 @@
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77509.29273,
+              "final": 77510.5884,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14531,
@@ -325,18 +325,18 @@
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 77582.96902,
+              "final": 77584.31848,
               "invested": 36300.0,
               "cash": 1548.67925,
-              "irr": 0.14548,
+              "irr": 0.14549,
               "mdd": -0.33031,
               "invested_to_market": 34751.32075
             },
             "pac_dcr_half_recovery": {
-              "final": 77386.57529,
+              "final": 77388.053,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14501,
+              "irr": 0.14502,
               "mdd": -0.34577,
               "invested_to_market": 36300.0
             },
@@ -613,30 +613,30 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99533.89121,
+              "final": 99712.69461,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10618,
+              "irr": 0.10644,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 78016.21219,
+              "final": 78017.6899,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14678,
+              "irr": 0.14679,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77446.9364,
+              "final": 77448.23208,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14542,
@@ -652,18 +652,18 @@
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 77348.9792,
+              "final": 77350.33377,
               "invested": 36300.0,
               "cash": 1362.5,
-              "irr": 0.14518,
+              "irr": 0.14519,
               "mdd": -0.33143,
               "invested_to_market": 34937.5
             },
             "pac_dcr_half_recovery": {
-              "final": 77246.9056,
+              "final": 77248.38331,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14493,
+              "irr": 0.14494,
               "mdd": -0.34565,
               "invested_to_market": 36300.0
             },
@@ -940,22 +940,22 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99533.89121,
+              "final": 99712.69461,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10618,
+              "irr": 0.10644,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 77830.13532,
+              "final": 77831.61303,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14669,
@@ -963,34 +963,34 @@
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77139.31532,
+              "final": 77140.60399,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14502,
-              "mdd": -0.33842,
+              "mdd": -0.33843,
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
               "final": 77006.95919,
               "invested": 36300.0,
               "cash": 600.0,
-              "irr": 0.14469,
+              "irr": 0.1447,
               "mdd": -0.34786,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 77084.24811,
+              "final": 77085.60783,
               "invested": 36300.0,
               "cash": 1424.71483,
-              "irr": 0.14488,
+              "irr": 0.14489,
               "mdd": -0.33306,
               "invested_to_market": 34875.28517
             },
             "pac_dcr_half_recovery": {
-              "final": 77072.0473,
+              "final": 77073.52502,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14485,
+              "irr": 0.14486,
               "mdd": -0.34787,
               "invested_to_market": 36300.0
             },
@@ -998,7 +998,7 @@
               "final": 76229.88772,
               "invested": 36300.0,
               "cash": 1200.0,
-              "irr": 0.14279,
+              "irr": 0.1428,
               "mdd": -0.3478,
               "invested_to_market": 35100.0
             }
@@ -1267,9 +1267,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 120,
           "total_contributed_eur": 36000.0,
           "strategies": {
@@ -1594,9 +1594,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 120,
           "total_contributed_eur": 36000.0,
           "strategies": {
@@ -1921,9 +1921,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 120,
           "total_contributed_eur": 36000.0,
           "strategies": {
@@ -2248,9 +2248,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-12",
+          "start": "2016-12-14",
           "end": "2026-12-11",
-          "observations": 2539,
+          "observations": 2537,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
@@ -2579,9 +2579,9 @@
       }
     },
     "120m": {
-      "start": "2016-12-12",
+      "start": "2016-12-14",
       "end": "2026-12-11",
-      "observations": 2539,
+      "observations": 2537,
       "installments": 120,
       "total_contributed_eur": 36000.0,
       "strategies": {
@@ -2644,9 +2644,9 @@
       }
     }
   },
-  "start": "2016-12-12",
+  "start": "2016-12-14",
   "end": "2026-12-11",
-  "observations": 2539,
+  "observations": 2537,
   "installments": 120,
   "total_contributed_eur": 36000.0,
   "strategies": {
