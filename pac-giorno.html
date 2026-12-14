@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IWVL · Sensibilità giorno PAC</title>
+<style>
+:root{--line:#d0d7de;--ink:#24292f;--muted:#57606a;--blue:#0969da;--panel:#f6f8fa}*{box-sizing:border-box}body{margin:0;color:var(--ink);font:14px Arial,sans-serif}header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap;align-items:center}h1{font-size:20px;margin:0}a{color:var(--blue);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:18px}h2{font-size:17px;margin-top:24px}.sub{color:var(--muted);font-size:13px;line-height:1.5}label{font-weight:bold}select{padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;margin:6px 12px 6px 0;font-size:14px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.note{background:var(--panel);padding:12px;border-radius:7px;color:var(--muted);line-height:1.5}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;white-space:nowrap}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th{background:var(--panel)}th:first-child,td:first-child{text-align:left}.best{font-weight:bold}.status{padding:18px;color:var(--muted)}
+</style></head><body><header><h1>IWVL · Sensibilità del giorno PAC</h1><a href="pac.html">← Laboratorio PAC</a><a href="index.html">Dashboard IWVL</a><span id="updated" class="sub"></span></header>
+<main class="wrap"><p class="sub">Confronto tra sette date di acquisto mensile, a parità di rata, storico e regole. Per i giorni numerici si compra alla prima chiusura disponibile dal giorno indicato; “primo giorno” e “ultimo giorno” usano rispettivamente la prima e l'ultima seduta del mese.</p>
+<div id="status" class="status">Caricamento dei risultati…</div><div id="content" hidden>
+<div class="controls"><div><label for="horizon">Orizzonte</label><br><select id="horizon"></select></div><div><label for="strategy">Strategia</label><br><select id="strategy"></select></div></div>
+<div class="note" id="meta"></div><h2>Confronto per giorno di acquisto</h2><div class="tablewrap"><table id="results"></table></div>
+<h2>Classifica per orizzonte e strategia</h2><div class="tablewrap"><table id="ranking"></table></div>
+<p class="sub">XIRR è il rendimento annualizzato money-weighted, coerente con le date effettive dei versamenti. Il valore finale include la liquidità non investita. I risultati sono storici e teorici, senza commissioni, spread, imposte o interessi sulla liquidità: la data migliore ex post non è automaticamente una regola migliore in futuro.</p>
+</div></main>
+<script>
+const eur=x=>x==null?'—':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
+const pct=x=>x==null?'—':(x*100).toFixed(2).replace('.',',')+'%';
+const labels={first:'Primo giorno',5:'Giorno 5',10:'Giorno 10',15:'Giorno 15',20:'Giorno 20',25:'Giorno 25',last:'Ultimo giorno'};
+const names={pac_fixed:'PAC fisso',pac_dynamic_drawdown:'PAC dinamico',pac_double_dip:'PAC doppio ribasso',pac_dcr_half_recovery:'PAC DCR',pac_kama5_cloud:'PAC KAMA5 + Cloud',pac_kama_cloud_drawdown:'PAC KAMA/Cloud + ribassi',buy_hold_lump_sum:'Buy & Hold lump sum'};
+let D;
+function render(){
+ const h=document.getElementById('horizon').value,k=document.getElementById('strategy').value;
+ const sens=D.purchase_day_sensitivity.periods,rows=Object.keys(labels).map(day=>({day,...sens[String(day)][h].strategies[k]}));
+ const sorted=[...rows].sort((a,b)=>(b.irr??-99)-(a.irr??-99));
+ const base=rows.find(x=>x.day===15),best=sorted[0];
+ document.getElementById('meta').innerHTML='Periodo '+sens['15'][h].start+' – '+sens['15'][h].end+' · '+sens['15'][h].observations+' sedute · '+sens['15'][h].installments+' rate · capitale versato '+eur(sens['15'][h].total_contributed_eur)+'.<br>Confronto del rendimento rispetto al giorno 15: migliore '+labels[best.day]+' ('+pct(best.irr)+'), benchmark '+pct(base.irr)+'.';
+ document.getElementById('results').innerHTML='<thead><tr><th>Giorno acquisto</th><th>Valore finale</th><th>Liquidità</th><th>XIRR</th><th>Max DD</th><th>Δ XIRR vs 15</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+labels[r.day]+'</td><td>'+eur(r.final)+'</td><td>'+eur(r.cash)+'</td><td class="'+(r.day===best.day?'best':'')+'">'+pct(r.irr)+'</td><td>'+pct(r.mdd)+'</td><td>'+((r.irr-base.irr)>=0?'+':'')+pct(r.irr-base.irr)+'</td></tr>').join('')+'</tbody>';
+ document.getElementById('ranking').innerHTML='<thead><tr><th>Posizione</th><th>Giorno</th><th>XIRR</th><th>Valore finale</th><th>Liquidità</th></tr></thead><tbody>'+sorted.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+labels[r.day]+'</td><td>'+pct(r.irr)+'</td><td>'+eur(r.final)+'</td><td>'+eur(r.cash)+'</td></tr>').join('')+'</tbody>';
+}
+fetch('pac_iwvl.json?t='+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{
+ if(!d.purchase_day_sensitivity)throw Error('Il backtest aggiornato non contiene ancora la matrice dei giorni');
+ D=d;document.getElementById('status').hidden=true;document.getElementById('content').hidden=false;
+ document.getElementById('updated').textContent='Aggiornamento: '+new Date(d.generated_at).toLocaleString('it-IT');
+ document.getElementById('horizon').innerHTML=['12m','24m','36m','60m','120m'].map(x=>'<option value="'+x+'">'+({'12m':'12 mesi','24m':'24 mesi','36m':'36 mesi','60m':'60 mesi','120m':'10 anni'}[x])+'</option>').join('');
+ document.getElementById('horizon').value='120m';
+ document.getElementById('strategy').innerHTML=Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+ document.getElementById('strategy').value='pac_fixed';
+ document.getElementById('horizon').addEventListener('change',render);document.getElementById('strategy').addEventListener('change',render);render();
+}).catch(e=>document.getElementById('status').textContent='Matrice non ancora disponibile: '+e.message+'. Verificare il completamento del workflow GitHub Actions.');
+</script></body></html>
