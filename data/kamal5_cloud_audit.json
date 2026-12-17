@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "ticker": "IWVL.MI",
-  "bars": 2537,
+  "bars": 2538,
   "methodology": {
     "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
     "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
@@ -10,7 +10,7 @@
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
-  "buy_hold_return_pct": 166.97,
+  "buy_hold_return_pct": 174.3,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
