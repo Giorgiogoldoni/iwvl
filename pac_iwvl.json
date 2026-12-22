@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T23:18:58.324230+00:00",
+  "generated_at": "2026-12-22T12:57:04.154663+00:00",
   "ticker": "IWVL.MI",
   "currency": "EUR",
   "monthly_contribution_eur": 300.0,
@@ -286,54 +286,54 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99494.18719,
+              "final": 99848.32905,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10622,
+              "irr": 0.10665,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 79122.35849,
+              "final": 79125.28528,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14873,
+              "irr": 0.14874,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 78316.88293,
+              "final": 78319.44917,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14683,
+              "irr": 0.14684,
               "mdd": -0.33766,
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
-              "final": 78139.68871,
+              "final": 78156.33323,
               "invested": 36300.0,
               "cash": 600.0,
-              "irr": 0.14641,
+              "irr": 0.14645,
               "mdd": -0.34575,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 78392.28261,
+              "final": 78394.95538,
               "invested": 36300.0,
               "cash": 1548.67925,
-              "irr": 0.14701,
+              "irr": 0.14702,
               "mdd": -0.3303,
               "invested_to_market": 34751.32075
             },
             "pac_dcr_half_recovery": {
-              "final": 78209.63541,
+              "final": 78212.5622,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14658,
@@ -613,22 +613,22 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99494.18719,
+              "final": 99848.32905,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10622,
+              "irr": 0.10665,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 78846.04359,
+              "final": 78848.97038,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14835,
@@ -636,34 +636,34 @@
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 78255.97763,
+              "final": 78258.54388,
               "invested": 36300.0,
               "cash": 0.0,
               "irr": 0.14695,
-              "mdd": -0.33767,
+              "mdd": -0.33768,
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
-              "final": 78020.11467,
+              "final": 78036.7592,
               "invested": 36300.0,
               "cash": 600.0,
-              "irr": 0.14638,
+              "irr": 0.14643,
               "mdd": -0.34563,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 78157.74688,
+              "final": 78160.42978,
               "invested": 36300.0,
               "cash": 1362.5,
-              "irr": 0.14671,
+              "irr": 0.14672,
               "mdd": -0.33142,
               "invested_to_market": 34937.5
             },
             "pac_dcr_half_recovery": {
-              "final": 78068.46368,
+              "final": 78071.39047,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.1465,
+              "irr": 0.14651,
               "mdd": -0.34564,
               "invested_to_market": 36300.0
             },
@@ -940,57 +940,57 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99494.18719,
+              "final": 99848.32905,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10622,
+              "irr": 0.10665,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 78657.9656,
+              "final": 78660.89239,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14825,
+              "irr": 0.14826,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77944.65982,
+              "final": 77947.2122,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14655,
+              "irr": 0.14656,
               "mdd": -0.33842,
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
-              "final": 77828.65879,
+              "final": 77845.30332,
               "invested": 36300.0,
               "cash": 600.0,
-              "irr": 0.14627,
+              "irr": 0.14631,
               "mdd": -0.34786,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 77889.46776,
+              "final": 77892.16085,
               "invested": 36300.0,
               "cash": 1424.71483,
-              "irr": 0.14642,
-              "mdd": -0.33305,
+              "irr": 0.14643,
+              "mdd": -0.33306,
               "invested_to_market": 34875.28517
             },
             "pac_dcr_half_recovery": {
-              "final": 77891.72491,
+              "final": 77894.65171,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14642,
+              "irr": 0.14643,
               "mdd": -0.34787,
               "invested_to_market": 36300.0
             },
@@ -1267,57 +1267,57 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 99494.18719,
+              "final": 99848.32905,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.10622,
+              "irr": 0.10665,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_fixed": {
-              "final": 78646.56828,
+              "final": 78649.49507,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14858,
+              "irr": 0.14859,
               "mdd": -0.35113,
               "invested_to_market": 36300.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77808.16823,
+              "final": 77810.7485,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14657,
+              "irr": 0.14658,
               "mdd": -0.34121,
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
-              "final": 77632.78108,
+              "final": 77654.00549,
               "invested": 36300.0,
               "cash": 600.0,
-              "irr": 0.14615,
+              "irr": 0.1462,
               "mdd": -0.35058,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 78011.9168,
+              "final": 78014.6099,
               "invested": 36300.0,
               "cash": 1448.6692,
-              "irr": 0.14706,
+              "irr": 0.14707,
               "mdd": -0.33053,
               "invested_to_market": 34851.3308
             },
             "pac_dcr_half_recovery": {
-              "final": 77760.21839,
+              "final": 77763.14518,
               "invested": 36300.0,
               "cash": 0.0,
-              "irr": 0.14646,
+              "irr": 0.14647,
               "mdd": -0.35058,
               "invested_to_market": 36300.0
             },
@@ -1325,7 +1325,7 @@
               "final": 77158.90258,
               "invested": 36300.0,
               "cash": 1200.0,
-              "irr": 0.145,
+              "irr": 0.14501,
               "mdd": -0.35057,
               "invested_to_market": 35100.0
             }
@@ -1594,22 +1594,22 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 120,
           "total_contributed_eur": 36000.0,
           "strategies": {
             "buy_hold_lump_sum": {
-              "final": 98671.92118,
+              "final": 99023.13625,
               "invested": 36000.0,
               "cash": 0.0,
-              "irr": 0.10622,
+              "irr": 0.10665,
               "mdd": -0.35113,
               "invested_to_market": 36000.0
             },
             "pac_fixed": {
-              "final": 78471.29407,
+              "final": 78474.22087,
               "invested": 36000.0,
               "cash": 0.0,
               "irr": 0.14922,
@@ -1617,23 +1617,23 @@
               "invested_to_market": 36000.0
             },
             "pac_dynamic_drawdown": {
-              "final": 77712.89215,
+              "final": 77715.46987,
               "invested": 36000.0,
               "cash": 0.0,
-              "irr": 0.1474,
+              "irr": 0.14741,
               "mdd": -0.33942,
               "invested_to_market": 36000.0
             },
             "pac_kama5_cloud": {
-              "final": 77458.63357,
+              "final": 77478.54425,
               "invested": 36000.0,
               "cash": 300.0,
-              "irr": 0.14679,
+              "irr": 0.14684,
               "mdd": -0.34263,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
-              "final": 77947.80581,
+              "final": 77950.49711,
               "invested": 36000.0,
               "cash": 1300.0,
               "irr": 0.14797,
@@ -1641,19 +1641,19 @@
               "invested_to_market": 34700.0
             },
             "pac_dcr_half_recovery": {
-              "final": 77526.56031,
+              "final": 77529.4871,
               "invested": 36000.0,
               "cash": 0.0,
-              "irr": 0.14695,
+              "irr": 0.14696,
               "mdd": -0.35031,
               "invested_to_market": 36000.0
             },
             "pac_kama_cloud_drawdown": {
-              "final": 76596.35343,
+              "final": 76749.42989,
               "invested": 36000.0,
               "cash": 600.0,
-              "irr": 0.1447,
-              "mdd": -0.34249,
+              "irr": 0.14507,
+              "mdd": -0.34253,
               "invested_to_market": 35400.0
             }
           }
@@ -1921,9 +1921,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 120,
           "total_contributed_eur": 36000.0,
           "strategies": {
@@ -1952,11 +1952,11 @@
               "invested_to_market": 36000.0
             },
             "pac_kama5_cloud": {
-              "final": 77397.70561,
+              "final": 77418.76558,
               "invested": 36000.0,
               "cash": 300.0,
-              "irr": 0.14701,
-              "mdd": -0.34434,
+              "irr": 0.14706,
+              "mdd": -0.34435,
               "invested_to_market": 35700.0
             },
             "pac_double_dip": {
@@ -1976,11 +1976,11 @@
               "invested_to_market": 36000.0
             },
             "pac_kama_cloud_drawdown": {
-              "final": 76673.0222,
+              "final": 76827.60924,
               "invested": 36000.0,
               "cash": 600.0,
-              "irr": 0.14525,
-              "mdd": -0.33613,
+              "irr": 0.14562,
+              "mdd": -0.33621,
               "invested_to_market": 35400.0
             }
           }
@@ -2248,9 +2248,9 @@
           }
         },
         "120m": {
-          "start": "2016-12-21",
+          "start": "2016-12-22",
           "end": "2026-12-17",
-          "observations": 2536,
+          "observations": 2535,
           "installments": 121,
           "total_contributed_eur": 36300.0,
           "strategies": {
@@ -2279,10 +2279,10 @@
               "invested_to_market": 36300.0
             },
             "pac_kama5_cloud": {
-              "final": 77709.45881,
+              "final": 77725.61564,
               "invested": 36300.0,
               "cash": 900.0,
-              "irr": 0.14734,
+              "irr": 0.14738,
               "mdd": -0.34571,
               "invested_to_market": 35400.0
             },
@@ -2579,57 +2579,57 @@
       }
     },
     "120m": {
-      "start": "2016-12-21",
+      "start": "2016-12-22",
       "end": "2026-12-17",
-      "observations": 2536,
+      "observations": 2535,
       "installments": 121,
       "total_contributed_eur": 36300.0,
       "strategies": {
         "buy_hold_lump_sum": {
-          "final": 99494.18719,
+          "final": 99848.32905,
           "invested": 36300.0,
           "cash": 0.0,
-          "irr": 0.10622,
+          "irr": 0.10665,
           "mdd": -0.35113,
           "invested_to_market": 36300.0
         },
         "pac_fixed": {
-          "final": 78646.56828,
+          "final": 78649.49507,
           "invested": 36300.0,
           "cash": 0.0,
-          "irr": 0.14858,
+          "irr": 0.14859,
           "mdd": -0.35113,
           "invested_to_market": 36300.0
         },
         "pac_dynamic_drawdown": {
-          "final": 77808.16823,
+          "final": 77810.7485,
           "invested": 36300.0,
           "cash": 0.0,
-          "irr": 0.14657,
+          "irr": 0.14658,
           "mdd": -0.34121,
           "invested_to_market": 36300.0
         },
         "pac_kama5_cloud": {
-          "final": 77632.78108,
+          "final": 77654.00549,
           "invested": 36300.0,
           "cash": 600.0,
-          "irr": 0.14615,
+          "irr": 0.1462,
           "mdd": -0.35058,
           "invested_to_market": 35700.0
         },
         "pac_double_dip": {
-          "final": 78011.9168,
+          "final": 78014.6099,
           "invested": 36300.0,
           "cash": 1448.6692,
-          "irr": 0.14706,
+          "irr": 0.14707,
           "mdd": -0.33053,
           "invested_to_market": 34851.3308
         },
         "pac_dcr_half_recovery": {
-          "final": 77760.21839,
+          "final": 77763.14518,
           "invested": 36300.0,
           "cash": 0.0,
-          "irr": 0.14646,
+          "irr": 0.14647,
           "mdd": -0.35058,
           "invested_to_market": 36300.0
         },
@@ -2637,64 +2637,64 @@
           "final": 77158.90258,
           "invested": 36300.0,
           "cash": 1200.0,
-          "irr": 0.145,
+          "irr": 0.14501,
           "mdd": -0.35057,
           "invested_to_market": 35100.0
         }
       }
     }
   },
-  "start": "2016-12-21",
+  "start": "2016-12-22",
   "end": "2026-12-17",
-  "observations": 2536,
+  "observations": 2535,
   "installments": 121,
   "total_contributed_eur": 36300.0,
   "strategies": {
     "buy_hold_lump_sum": {
-      "final": 99494.18719,
+      "final": 99848.32905,
       "invested": 36300.0,
       "cash": 0.0,
-      "irr": 0.10622,
+      "irr": 0.10665,
       "mdd": -0.35113,
       "invested_to_market": 36300.0
     },
     "pac_fixed": {
-      "final": 78646.56828,
+      "final": 78649.49507,
       "invested": 36300.0,
       "cash": 0.0,
-      "irr": 0.14858,
+      "irr": 0.14859,
       "mdd": -0.35113,
       "invested_to_market": 36300.0
     },
     "pac_dynamic_drawdown": {
-      "final": 77808.16823,
+      "final": 77810.7485,
       "invested": 36300.0,
       "cash": 0.0,
-      "irr": 0.14657,
+      "irr": 0.14658,
       "mdd": -0.34121,
       "invested_to_market": 36300.0
     },
     "pac_kama5_cloud": {
-      "final": 77632.78108,
+      "final": 77654.00549,
       "invested": 36300.0,
       "cash": 600.0,
-      "irr": 0.14615,
+      "irr": 0.1462,
       "mdd": -0.35058,
       "invested_to_market": 35700.0
     },
     "pac_double_dip": {
-      "final": 78011.9168,
+      "final": 78014.6099,
       "invested": 36300.0,
       "cash": 1448.6692,
-      "irr": 0.14706,
+      "irr": 0.14707,
       "mdd": -0.33053,
       "invested_to_market": 34851.3308
     },
     "pac_dcr_half_recovery": {
-      "final": 77760.21839,
+      "final": 77763.14518,
       "invested": 36300.0,
       "cash": 0.0,
-      "irr": 0.14646,
+      "irr": 0.14647,
       "mdd": -0.35058,
       "invested_to_market": 36300.0
     },
@@ -2702,7 +2702,7 @@
       "final": 77158.90258,
       "invested": 36300.0,
       "cash": 1200.0,
-      "irr": 0.145,
+      "irr": 0.14501,
       "mdd": -0.35057,
       "invested_to_market": 35100.0
     }
