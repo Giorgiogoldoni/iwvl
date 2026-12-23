@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-22",
   "ticker": "IWVL.MI",
-  "bars": 2536,
+  "bars": 2535,
   "methodology": {
     "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
     "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
@@ -10,7 +10,7 @@
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
-  "buy_hold_return_pct": 176.73,
+  "buy_hold_return_pct": 176.67,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
@@ -23,7 +23,7 @@
       "total_return_pct": 60.15,
       "cagr_pct": 4.79,
       "max_drawdown_pct": -14.86,
-      "exposure_pct": 99.65,
+      "exposure_pct": 99.68,
       "last_equity": 1.60151,
       "trade_log": [
         {
@@ -273,14 +273,14 @@
       "trades": 74,
       "closed_trades": 74,
       "open_trade": false,
-      "win_rate_pct": 51.35,
-      "avg_trade_pct": 0.46,
-      "median_trade_pct": 0.197,
-      "total_return_pct": 36.43,
-      "cagr_pct": 3.14,
+      "win_rate_pct": 52.7,
+      "avg_trade_pct": 0.5,
+      "median_trade_pct": 0.21,
+      "total_return_pct": 40.51,
+      "cagr_pct": 3.44,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.27,
-      "last_equity": 1.3643,
+      "exposure_pct": 95.58,
+      "last_equity": 1.40513,
       "trade_log": [
         {
           "entry_date": "2023-05-24",
@@ -529,14 +529,14 @@
       "trades": 74,
       "closed_trades": 74,
       "open_trade": false,
-      "win_rate_pct": 52.7,
-      "avg_trade_pct": 0.487,
+      "win_rate_pct": 54.05,
+      "avg_trade_pct": 0.527,
       "median_trade_pct": 0.219,
-      "total_return_pct": 39.21,
-      "cagr_pct": 3.34,
+      "total_return_pct": 43.38,
+      "cagr_pct": 3.65,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.27,
-      "last_equity": 1.39208,
+      "exposure_pct": 95.58,
+      "last_equity": 1.43375,
       "trade_log": [
         {
           "entry_date": "2023-05-24",
