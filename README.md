@@ -31,3 +31,7 @@ Il workflow aggiorna i dati nei giorni di borsa e può essere lanciato manualmen
 ## Laboratorio PAC IWVL
 
 Il backtest usa fino a 10 anni di storico, rata mensile di 300 euro e acquisto alla prima chiusura disponibile dal giorno 15. Confronta Buy & Hold lump sum, PAC fisso, PAC dinamico con moltiplicatori legati al drawdown e PAC condizionato da KAMA5 + Cloud. Tutte le strategie PAC hanno lo stesso totale versato; i risultati sono teorici e al lordo di costi, spread e imposte.
+
+## KAMA CLOUD ELASTIC 2.0
+
+Protocollo di integrazione e controlli: [docs/KAMA_CLOUD_ELASTIC_2_0.md](docs/KAMA_CLOUD_ELASTIC_2_0.md). PredictorChatGPT resta il repository master. Il modulo è sperimentale, separato dai motori esistenti e non abilita segnali operativi finché dati, parità, backtest e holdout non sono verificati.
