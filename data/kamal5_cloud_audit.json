@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-28",
   "ticker": "IWVL.MI",
-  "bars": 2536,
+  "bars": 2535,
   "methodology": {
     "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
     "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
@@ -10,21 +10,21 @@
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
-  "buy_hold_return_pct": 178.61,
+  "buy_hold_return_pct": 183.02,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
-      "trades": 110,
-      "closed_trades": 109,
+      "trades": 109,
+      "closed_trades": 108,
       "open_trade": true,
-      "win_rate_pct": 53.21,
-      "avg_trade_pct": 0.494,
-      "median_trade_pct": 0.202,
-      "total_return_pct": 61.18,
-      "cagr_pct": 4.86,
+      "win_rate_pct": 53.7,
+      "avg_trade_pct": 0.511,
+      "median_trade_pct": 0.206,
+      "total_return_pct": 63.32,
+      "cagr_pct": 5.0,
       "max_drawdown_pct": -14.86,
-      "exposure_pct": 99.76,
-      "last_equity": 1.61178,
+      "exposure_pct": 99.21,
+      "last_equity": 1.6332,
       "trade_log": [
         {
           "entry_date": "2023-11-02",
@@ -274,13 +274,13 @@
       "closed_trades": 74,
       "open_trade": false,
       "win_rate_pct": 51.35,
-      "avg_trade_pct": 0.46,
+      "avg_trade_pct": 0.469,
       "median_trade_pct": 0.197,
-      "total_return_pct": 36.43,
-      "cagr_pct": 3.14,
+      "total_return_pct": 37.35,
+      "cagr_pct": 3.21,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.39,
-      "last_equity": 1.3643,
+      "exposure_pct": 95.42,
+      "last_equity": 1.3735,
       "trade_log": [
         {
           "entry_date": "2023-05-24",
@@ -530,13 +530,13 @@
       "closed_trades": 74,
       "open_trade": false,
       "win_rate_pct": 52.7,
-      "avg_trade_pct": 0.487,
+      "avg_trade_pct": 0.496,
       "median_trade_pct": 0.219,
-      "total_return_pct": 39.21,
-      "cagr_pct": 3.34,
+      "total_return_pct": 40.15,
+      "cagr_pct": 3.41,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.39,
-      "last_equity": 1.39208,
+      "exposure_pct": 95.42,
+      "last_equity": 1.40148,
       "trade_log": [
         {
           "entry_date": "2023-05-24",
