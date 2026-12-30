@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "ticker": "IWVL.MI",
-  "bars": 2535,
+  "bars": 2536,
   "methodology": {
     "signal": "Chiusura sopra massimo o sotto minimo delle 5 barre precedenti; barra corrente esclusa.",
     "execution": "Open della seduta successiva al segnale; nessun uso del prezzo futuro.",
@@ -10,7 +10,7 @@
     "costs": "Rendimenti lordi, senza commissioni, spread e slippage.",
     "limits": "Un solo ETF e circa due anni di dati: audit esplorativo, non prova di robustezza."
   },
-  "buy_hold_return_pct": 183.57,
+  "buy_hold_return_pct": 183.78,
   "strategies": [
     {
       "name": "KAMAL5 originale (BIGCHATGPT)",
@@ -20,11 +20,11 @@
       "win_rate_pct": 53.7,
       "avg_trade_pct": 0.511,
       "median_trade_pct": 0.206,
-      "total_return_pct": 63.34,
-      "cagr_pct": 5.0,
+      "total_return_pct": 63.46,
+      "cagr_pct": 5.01,
       "max_drawdown_pct": -14.86,
       "exposure_pct": 99.25,
-      "last_equity": 1.63343,
+      "last_equity": 1.63458,
       "trade_log": [
         {
           "entry_date": "2023-11-02",
@@ -260,10 +260,10 @@
         },
         {
           "entry_date": "2026-12-22",
-          "exit_date": "2026-12-29",
+          "exit_date": "2026-12-30",
           "entry": 70.15,
-          "exit": 70.61,
-          "return_pct": 0.656,
+          "exit": 70.66,
+          "return_pct": 0.727,
           "status": "open"
         }
       ]
@@ -279,7 +279,7 @@
       "total_return_pct": 36.43,
       "cagr_pct": 3.14,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.46,
+      "exposure_pct": 95.47,
       "last_equity": 1.3643,
       "trade_log": [
         {
@@ -535,7 +535,7 @@
       "total_return_pct": 39.21,
       "cagr_pct": 3.34,
       "max_drawdown_pct": -14.15,
-      "exposure_pct": 95.46,
+      "exposure_pct": 95.47,
       "last_equity": 1.39208,
       "trade_log": [
         {
